@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="路殺環境教育:前測、夜騎遊戲、解說與後測">
+<title>今晚誰過馬路</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+/* 版面:整個流程都在「夜晚的山路」裡,一個畫面一件事;黃色菱形警示牌是唯一的強調色 */
+:root{
+  --night:#0b1020; --night-2:#141b33; --night-3:#1d2645; --line:#2c3558;
+  --paint:#eeeadb; --muted:#a3a8bd; --sign:#f6c21c; --sign-ink:#15161c;
+  --danger:#ff6b5c; --ok:#9fdc7a;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--paint);font-family:var(--font);font-size:16px;line-height:1.65;
+  -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--sign);outline-offset:2px}
+a{color:var(--sign)}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+
+.scr{min-height:100%}
+.page{max-width:620px;margin:0 auto;padding-block:28px 40px;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.page h1{font-size:clamp(1.7rem,7vw,2.3rem);font-weight:900;margin-bottom:10px}
+.page h2{font-size:1.18rem;font-weight:900;margin:34px 0 10px;padding-top:16px;
+  background:repeating-linear-gradient(90deg,var(--sign) 0 22px,transparent 22px 36px) top left/100% 4px no-repeat}
+.page p{margin:0 0 10px}
+.lead{color:#d5d2c4}
+.note{font-size:.85rem;color:var(--muted)}
+.step{font-size:.85rem;color:var(--sign);font-weight:700;margin-bottom:6px}
+
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 0;font-weight:900;font-size:1.15rem;
+  background:var(--sign);color:var(--sign-ink);box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px var(--sign-ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:active:not(:disabled){transform:translateY(2px)}
+.btn-ghost{display:inline-block;border:2px solid var(--line);background:var(--night-2);border-radius:12px;padding:10px 16px;font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row > .btn{flex:1 1 0}
+
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field > span{font-weight:700}
+.field input[type=text]{font:inherit;color:var(--paint);background:var(--night-2);border:2px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.field input[type=text]:focus{border-color:var(--sign);outline:none}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{font-weight:900;font-size:1.05rem;margin-bottom:8px;padding:0}
+.choice{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:8px;border-radius:12px;
+  background:var(--night-2);border:2px solid var(--line);cursor:pointer}
+.choice input{margin:4px 0 0;accent-color:var(--sign);width:18px;height:18px;flex:0 0 auto}
+.choice:has(input:checked){border-color:var(--sign);background:#2a2614}
+
+.diamond{--d:96px;width:var(--d);height:var(--d);position:relative;margin:12px 0 30px 16px}
+.diamond::before{content:"";position:absolute;inset:0;transform:rotate(45deg);border-radius:12px;
+  background:var(--sign);box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 8px var(--sign-ink)}
+.diamond canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+
+.save{font-size:.82rem;color:var(--muted);margin-top:14px}
+.save.bad{color:var(--danger)}
+
+/* 測驗 */
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:var(--sign);transition:width .2s}
+.qtext{font-size:1.2rem;font-weight:700;margin:0 0 18px}
+.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
+.likert label{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0 10px;border-radius:12px;
+  background:var(--night-2);border:2px solid var(--line);cursor:pointer;font-weight:900;font-size:1.2rem}
+.likert label:has(input:checked){border-color:var(--sign);background:#2a2614;color:var(--sign)}
+.likert input{position:absolute;opacity:0;width:1px;height:1px}
+.likert-ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:22px}
+
+/* 遊戲 */
+#s-game{height:100%;display:flex;flex-direction:column;max-width:980px;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hud{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted);
+  padding:8px max(14px,env(safe-area-inset-right,0px)) 6px max(14px,env(safe-area-inset-left,0px))}
+.hud b{font-size:1.3rem;font-weight:900;color:var(--paint)}
+.hud .kill b{color:var(--danger)}
+.hud .fast b{color:var(--danger)}
+.stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#05070f}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:90%;text-align:center;
+  background:rgba(11,16,32,.86);border:1.5px solid var(--sign);border-radius:999px;padding:5px 14px;
+  font-size:.85rem;font-weight:700;pointer-events:none;opacity:0;transition:opacity .25s}
+.toast.show{opacity:1}
+.toast.hit{border-color:var(--danger)}
+.controls{display:grid;grid-template-columns:1fr 1fr 12px 1fr 1fr;grid-template-rows:auto 1fr;gap:8px;
+  padding:10px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.ctl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:66px;border-radius:14px;
+  background:var(--night-2);border:2px solid var(--line);font-weight:900;font-size:1.15rem;touch-action:none;line-height:1.2}
+.ctl small{font-size:.7rem;font-weight:400;color:var(--muted)}
+.ctl.down{transform:translateY(2px);background:var(--night-3)}
+.ctl.light{grid-column:1 / -1;min-height:44px;flex-direction:row;gap:10px}
+.ctl.light[aria-pressed="true"]{background:#3b300f;border-color:var(--sign);color:#ffe9a8}
+.ctl.light.nudge{animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{50%{border-color:var(--sign);box-shadow:0 0 0 4px rgba(246,194,28,.25)}}
+.ctl.brake.down{border-color:#7fb2ff}
+.ctl.gas.down{border-color:var(--danger);background:#3a1512}
+.c-left{grid-column:1}.c-right{grid-column:2}.c-brake{grid-column:4}.c-gas{grid-column:5}
+@media (orientation:portrait){ .stage{flex:0 0 auto;height:min(110vw,58vh)} .controls{flex:1 1 auto;max-height:260px} .ctl{min-height:76px} }
+
+/* 結算與解說 */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0;border-top:2px solid var(--paint);border-bottom:2px solid var(--paint)}
+.facts div{padding:10px 0 9px;min-width:0}
+.facts div+div{border-left:1px solid var(--line);padding-left:12px}
+.facts dt{font-size:.78rem;color:var(--muted)}
+.facts dd{margin:0;font-weight:900;font-size:1.35rem;font-variant-numeric:tabular-nums;line-height:1.25}
+.facts dd small{font-size:.78rem;font-weight:700;margin-left:2px}
+.facts .red{color:var(--danger)}
+.verdict{font-size:1.08rem;font-weight:700}
+.victims{display:grid;gap:14px;margin-top:8px}
+.victim{background:var(--night-2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.victim h3{font-size:1.05rem;display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+.victim h3 small{font-weight:400;color:var(--muted);font-size:.8rem}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pic{margin:0;min-width:0}
+.pic canvas,.pic img{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;background:#000;image-rendering:pixelated;object-fit:cover}
+.pic figcaption{font-size:.75rem;color:var(--muted);margin-top:4px;line-height:1.4}
+.pic button{margin-top:6px;font-size:.8rem;padding:6px 10px}
+.stop{position:relative;margin:14px 0 8px;padding:24px 0 2px}
+.stop .beam{position:absolute;left:0;top:0;bottom:0;width:calc(30 / 70 * 100%);background:rgba(246,194,28,.18);border-right:2px dashed var(--sign)}
+.stop .beam span{position:absolute;right:6px;top:2px;font-size:.74rem;font-weight:700;white-space:nowrap;color:var(--sign)}
+.stop .r{position:relative;margin-bottom:8px}
+.stop .b{height:26px;border-radius:0 5px 5px 0;display:flex;align-items:center;min-width:0;
+  background:linear-gradient(90deg,var(--paint) 0 var(--cut,100%),var(--danger) var(--cut,100%) 100%)}
+.stop .b span{color:var(--sign-ink);font-size:.78rem;font-weight:700;padding-left:8px;white-space:nowrap}
+.stop .you .b{outline:2px solid var(--sign);outline-offset:2px}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dex details{background:var(--night-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.dex details.killed{border-color:var(--danger)}
+.dex summary{cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700;list-style:none}
+.dex summary::-webkit-details-marker{display:none}
+.dex summary canvas{height:24px;width:48px;object-fit:contain;flex:0 0 auto}
+.dex .tag{font-size:.72rem;color:var(--muted);display:block;font-weight:400}
+.dex p{font-size:.88rem;margin:8px 0 0}
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:14px 0 16px;counter-reset:c}
+.chain figure{margin:0;position:relative;min-width:0;counter-increment:c}
+.chain figure[data-arrow]::before{content:"→";position:absolute;left:-15px;top:30px;color:var(--sign);font-weight:900}
+.chain-pic{height:70px;border-radius:10px;background:#272a35;display:grid;place-items:center;overflow:hidden}
+.chain-pic canvas{max-width:90%;height:auto}
+.chain-pic.dead canvas{transform:rotate(160deg);filter:saturate(.6) brightness(.8)}
+.chain figcaption{font-size:.8rem;line-height:1.45;margin-top:6px;color:#d5d2c4}
+.chain figcaption::before{content:counter(c) ". ";color:var(--sign);font-weight:900}
+.club{background:var(--night-2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:6px}
+.club dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.club dt{font-size:.75rem;color:var(--muted)}
+.club dd{margin:0;font-weight:900;font-size:1.2rem;font-variant-numeric:tabular-nums}
+ul.plain,ol.plain{padding-left:1.4em;margin:0}
+ul.plain li,ol.plain li{margin-bottom:6px}
+.src{font-size:.78rem;color:var(--muted);margin-top:28px}
+
+/* 成績 */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.compare div{background:var(--night-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.compare dt{font-size:.78rem;color:var(--muted)}
+.compare dd{margin:0;font-weight:900;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.compare dd small{font-size:.8rem;color:var(--muted);font-weight:700}
+.review{display:grid;gap:10px}
+.review article{background:var(--night-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.review .g{font-size:.75rem;color:var(--sign);font-weight:700}
+.review p{margin:4px 0}
+.review .ok{color:var(--ok)} .review .no{color:var(--danger)}
+
+/* 後台 */
+.tablewrap{overflow-x:auto;margin:8px 0 4px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:700;background:var(--night-2)}
+td.num,th.num{text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}
+.kpis div{background:var(--night-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpis dt{font-size:.75rem;color:var(--muted)}
+.kpis dd{margin:0;font-weight:900;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+
+@media (prefers-reduced-motion:reduce){ .ctl.light.nudge{animation:none;border-color:var(--sign)} .bar i,.toast{transition:none} }
+</style>
+</head>
+<body>
+
+<!-- ───── 開始 ───── -->
+<section class="scr" id="s-start">
+  <div class="page">
+    <div class="diamond"><canvas id="startSign"></canvas></div>
+    <h1>今晚誰過馬路</h1>
+    <p class="lead">一段關於路殺的夜騎。全程約 20 分鐘:先回答幾個問題,騎一段山路回家,看完解說後再回答一次。</p>
+    <form id="startForm" novalidate>
+      <label class="field"><span>暱稱或座號</span><input type="text" id="inNick" maxlength="20" autocomplete="off" required placeholder="例如:12 號、小花"></label>
+      <label class="field"><span>班級或場次代碼(沒有可以不填)</span><input type="text" id="inGroup" maxlength="20" autocomplete="off" placeholder="例如:801、11/20 上午場"></label>
+      <button class="btn" id="btnStart" type="submit" disabled>開始</button>
+    </form>
+    <p class="save" id="saveNote">正在連線,作答紀錄稍後會開始儲存。</p>
+    <p class="note">我們只記錄你填的暱稱、作答與遊戲紀錄,不會收集真實姓名。</p>
+    <p style="margin-top:28px"><a href="#admin" class="note" id="adminLink">老師後台</a></p>
+  </div>
+</section>
+
+<!-- ───── 背景調查 ───── -->
+<section class="scr" id="s-bg" hidden>
+  <div class="page">
+    <div class="step">開始之前</div>
+    <h1>關於你</h1>
+    <p class="lead">這些資料只用來分析不同背景的人學到了什麼。</p>
+    <form id="bgForm" novalidate>
+      <fieldset id="fsAge"><legend>你的年齡</legend></fieldset>
+      <fieldset id="fsLic"><legend>你有哪些駕照?(可複選)</legend></fieldset>
+      <fieldset id="fsBio"><legend>你有生物相關背景嗎?(可複選)</legend></fieldset>
+      <button class="btn" id="btnBg" type="submit" disabled>下一步:前測</button>
+    </form>
+  </div>
+</section>
+
+<!-- ───── 前測/後測 ───── -->
+<section class="scr" id="s-quiz" hidden>
+  <div class="page">
+    <div class="qhead"><div class="step" id="qPhase"></div><div class="note" id="qCount"></div></div>
+    <div class="bar"><i id="qBar"></i></div>
+    <p class="note" id="qIntro"></p>
+    <form id="qForm" novalidate>
+      <p class="qtext" id="qText"></p>
+      <div id="qOpts"></div>
+      <div class="row">
+        <button class="btn-ghost" id="qBack" type="button">上一題</button>
+        <button class="btn" id="qNext" type="submit" disabled>下一題</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ───── 遊戲說明 ───── -->
+<section class="scr" id="s-howto" hidden>
+  <div class="page">
+    <div class="step">前測完成</div>
+    <h1>騎車回家</h1>
+    <p class="lead">天黑了,山路沒有路燈,離家還有 700 公尺。路上會有動物橫越馬路。</p>
+    <ul class="plain">
+      <li><b>左、右</b>:換車道,也可以在畫面上左右滑動。</li>
+      <li><b>煞車</b>:按住減速,讓動物先過。</li>
+      <li><b>油門</b>:按住加速。不按的時候維持時速 40。</li>
+      <li><b>車燈</b>:點一下開或關。</li>
+    </ul>
+    <p class="note" style="margin-top:12px">撞到動物不會結束遊戲,騎到家才會結束。用鍵盤:← → 換車道、↑ 油門、↓ 煞車、L 車燈。</p>
+    <button class="btn" id="btnRide" type="button" style="margin-top:20px">出發</button>
+  </div>
+</section>
+
+<!-- ───── 遊戲 ───── -->
+<main class="scr" id="s-game" hidden>
+  <header class="hud">
+    <div>離家 <b id="hDist">700</b> 公尺</div>
+    <div class="kill">路殺 <b id="hKill">0</b></div>
+    <div>讓過 <b id="hPass">0</b></div>
+    <div id="hSpeedBox"><b id="hSpeed">40</b> km/h</div>
+  </header>
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="第一人稱的夜間山路"></canvas>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <div class="controls">
+    <button class="ctl light" id="cLight" aria-pressed="false">車燈 <small id="cLightState">關</small></button>
+    <button class="ctl c-left" id="cLeft" aria-label="向左換車道">◀<small>左</small></button>
+    <button class="ctl c-right" id="cRight" aria-label="向右換車道">▶<small>右</small></button>
+    <button class="ctl brake c-brake" id="cBrake">煞車<small>按住</small></button>
+    <button class="ctl gas c-gas" id="cGas">油門<small>按住</small></button>
+  </div>
+</main>
+
+<!-- ───── 結算 ───── -->
+<section class="scr" id="s-summary" hidden>
+  <div class="page">
+    <div class="step">到家了</div>
+    <h1 id="sumTitle"></h1>
+    <dl class="facts" id="sumFacts"></dl>
+    <p class="verdict" id="sumVerdict"></p>
+    <div id="sumVictims"></div>
+    <button class="btn" id="btnToLesson" type="button" style="margin-top:26px">繼續:為什麼會這樣</button>
+  </div>
+</section>
+
+<!-- ───── 解說 ───── -->
+<section class="scr" id="s-lesson" hidden>
+  <div class="page" id="lessonBody"></div>
+</section>
+
+<!-- ───── 成績 ───── -->
+<section class="scr" id="s-result" hidden>
+  <div class="page">
+    <div class="step">全部完成</div>
+    <h1>前測與後測</h1>
+    <p class="lead" id="resLead"></p>
+    <dl class="compare" id="resCompare"></dl>
+    <h2>五大目的</h2>
+    <p class="note">量表分數越高越好,反向題已經轉換。</p>
+    <div id="resGoals"></div>
+    <h2>後測選擇題檢討</h2>
+    <div class="review" id="resReview"></div>
+    <div class="row" style="margin-top:26px"><button class="btn" id="btnAgain" type="button">回到開始</button></div>
+  </div>
+</section>
+
+<!-- ───── 後台 ───── -->
+<section class="scr" id="s-admin" hidden>
+  <div class="page" style="max-width:980px">
+    <div class="row" style="justify-content:space-between"><div class="step">後台</div><button class="btn-ghost" id="btnAdminBack" type="button">回到開始</button></div>
+    <h1>作答與遊戲紀錄</h1>
+    <p class="note">需要後台密碼才能讀取資料。每個人(同一支手機或電腦)以最後一次完成的紀錄計算。完整資料也可以直接在 Google 試算表查看。</p>
+    <form class="row" id="adKeyForm" style="margin:12px 0" novalidate>
+      <label class="field" style="margin:0;flex:1 1 200px"><span class="note">後台密碼</span><input type="text" id="adKey" autocomplete="off"></label>
+      <button class="btn-ghost" id="btnAdKey" type="submit">讀取資料</button>
+    </form>
+    <div class="row" style="margin:10px 0">
+      <label class="field" style="margin:0;flex:1 1 200px"><span class="note">只看這個班級或場次</span><input type="text" id="adFilter" placeholder="全部"></label>
+      <button class="btn-ghost" id="btnAdRefresh" type="button">重新整理</button>
+      <button class="btn-ghost" id="btnAdCsv" type="button">下載 CSV</button>
+    </div>
+    <div id="adBody"><p class="empty">讀取中…</p></div>
+  </div>
+</section>
+
+<script>
+(() => {
+'use strict';
+
+/* ════════════════════════════════════════════════════════
+   可以直接修改的內容:題目、背景調查、物種、照片
+   ════════════════════════════════════════════════════════ */
+const GOALS = { a:'覺知', b:'知識', c:'態度', d:'技能', e:'參與' };
+const LIKERT = ['非常不同意','不同意','普通','同意','非常同意'];
+
+/* type:'mc' 選擇題:pre 前測版、post 後測版,a 是正確選項的索引(從 0 開始)。
+   type:'likert' 量表題:pre、post 是前測與後測的題目文字。
+   rev 標記反向題,例如 rev:{post:true} 表示後測那一題計分時用 6 減去原始分數。 */
+const QV = 2;   // 題目版本。改題目時加 1,後台只統計同一版本的作答
+const ITEMS = [
+  { goal:'a', type:'likert', pre:'我有察覺路殺常常發生。', post:'我意識到道路上經常有動物遭車輛輾斃。' },
+  { goal:'a', type:'likert', pre:'在路上移動時,我有注意道路上的小動物。', post:'在道路上通行時,我會觀察周遭是否有小動物經過。' },
+  { goal:'a', type:'likert', pre:'我曾在路上看到動物的殘骸(被壓扁的痕跡)。', post:'我有在路面上看見動物被壓扁留下痕跡的經驗。' },
+  { goal:'b', type:'mc',
+    pre:{ q:'蛇常在夜晚出現在柏油路上,主要原因是?', o:['路面上有比較多食物','蛇是變溫動物','柏油的氣味會吸引蛇','蛇喜歡被車燈照到'], a:1 },
+    post:{ q:'涼爽的夜晚,下列哪一種動物最可能為了取暖而停留在柏油路上?', o:['石虎','領角鴞','雨傘節','山羌'], a:2 } },
+  { goal:'b', type:'mc',
+    pre:{ q:'每年夏秋,墾丁海岸公路上常出現大量陸蟹,牠們為什麼要過馬路?', o:['躲避颱風','尋找新的洞穴','抱卵的母蟹要到海邊釋放幼體','被路燈吸引'], a:2 },
+    post:{ q:'墾丁的陸蟹每年夏秋大量橫越公路,和下列哪一種行為有關?', o:['遷徙過冬','求偶打鬥','脫殼換殼','母蟹降海釋幼'], a:3 } },
+  { goal:'b', type:'mc',
+    pre:{ q:'在路死觀察網的紀錄上,路殺數量最多的物種種類為何?', o:['爬蟲類','哺乳類','鳥類','兩棲類'], a:3 },
+    post:{ q:'下列哪一類群的動物在台灣道路上被車撞死的紀錄數量最多?', o:['蟾蜍、青蛙','烏龜、蝴蝶','鵝、麻雀','貓、狗'], a:0 } },
+  { goal:'b', type:'mc',
+    pre:{ q:'將路殺的屍體從道路上移到道路外,主要是為了:', o:['避免車禍','避免再次輾過的心理陰影','避免被其他動物食用','避免二次路殺'], a:3 },
+    post:{ q:'下列關於二次路殺的敘述,何者正確?', o:[
+      '將屍體移動到路邊時,為避免破壞屍體,徒手移動是最好的方法。',
+      '二次路殺是指動物為了取食或靠近路面上的路殺動物屍體,結果自己也遭行經車輛撞擊或輾壓致死的現象。',
+      '二次路殺是指同一隻動物在同一個路段上,連續被兩輛不同的行經車輛輾壓的現象。',
+      '發現二次路殺的屍體時,因為屍體已經殘缺不全,所以不需要拍照或上傳至「路殺社」等公民科學平台。'], a:1 } },
+  { goal:'b', type:'mc',
+    pre:{ q:'在路上發現被撞死的動物,要回報給路殺社時,哪一組資訊最重要?', o:['自己的騎車速度和天氣','動物的照片、發現的地點和時間','動物大概的重量','當時路上有幾台車'], a:1 },
+    post:{ q:'小明在郊區公路旁發現一隻倒地死亡的鳥類,他想將資料上傳到「路殺社」平台協助生態統計。請問在回報時,哪一組資訊對於科學分析最為重要?', o:[
+      '發現時的天氣狀況與當時路上的車流量','清晰的鳥類照片、發現的精確地點與日期時間','鳥類大概的體重與當天小明的騎車時速','發現地點周邊的商店名稱與路燈數量'], a:1 } },
+  { goal:'c', type:'likert', pre:'我在乎在道路上被撞死的野生動物。', post:'我不在乎在道路上被撞死的野生動物。', rev:{ post:true } },
+  { goal:'c', type:'likert', pre:'我願意在動物可能出沒的路段放慢速度。', post:'為了保護野生動物,我願意在動物常出沒的路段減速慢行。' },
+  { goal:'c', type:'likert', pre:'我認為開路或修路時,應該考慮野生動物的需求。', post:'我認為在進行任何道路開發或修繕工程時,皆應將野生動物的安全通行需求納入考量。' },
+  { goal:'d', type:'likert', pre:'我知道為什麼要避免路殺。', post:'我知道要避免路殺的原因。' },
+  { goal:'d', type:'likert', pre:'我知道要怎麼移動生物被路殺的屍體。', post:'在情況允許下,我知道可以如何移動動物的屍體。' },
+  { goal:'d', type:'likert', pre:'發生路殺時,我知道可以去哪些平台通報。', post:'發生路殺時,我知道有哪些平台可以通報。' },
+  { goal:'e', type:'likert', pre:'在經過淺山、河濱等野生動物較多的路段時,我願意放慢車速。', post:'在經過淺山、河濱等野生動物較多的路段時,我不願意放慢車速。', rev:{ post:true } },
+  { goal:'e', type:'likert', pre:'看到路殺的屍體時,我願意把屍體移到路邊。', post:'在看到路殺屍體時,我願意把屍體移到路邊。' },
+  { goal:'e', type:'likert', pre:'若不幸發生路殺,我願意在路死觀察網等平台通報。', post:'若不幸發生路殺,我願意在路死觀察網等平台通報。' },
+];
+const lkVal = (it, phase, v) => v == null ? null : (it.rev && it.rev[phase] ? 6 - v : v);
+
+const BG = {
+  age:{ el:'fsAge', name:'age', multi:false, opts:['12 歲以下','13–15 歲','16–18 歲','19–24 歲','25–44 歲','45–64 歲','65 歲以上'] },
+  license:{ el:'fsLic', name:'lic', multi:true, none:'都沒有', opts:['機車駕照','汽車駕照','都沒有'] },
+  bio:{ el:'fsBio', name:'bio', multi:true, none:'沒有', opts:['就讀或畢業於生物、生態、森林等相關科系','從事生物或保育相關工作','修過相關課程或參加過生態活動','沒有'] },
+};
+
+/* 照片:之後把網址填進來就會取代示意圖。dead 是路殺照片(預設加馬賽克),alive 是活體照片,credit 是出處 */
+const PHOTOS = {
+  // toad: { dead:'', alive:'', credit:'' },
+};
+
+/* ════════════════════════════════════════════════════════
+   像素圖
+   ════════════════════════════════════════════════════════ */
+const DATA = {"sprites":{"bike":["..............HHHH..........",".............HHHHHH.........",".............HHHVVVV........",".............HHHVVVV........","..............HHHKK.........","............JJJJJJ..........","...........JJJJJJJJ.........","...........JJJJJJJJJJ.......","...........JJJJJJ.JJJJK.....","...........JJJJJJ....KGG....","....GGGGGGGPPPPPP.....GG....","..RSSSSSSSSPPPPPPPP...SSLL..","..RSSSSSSSSSSPPPPPP..SSSLL..","..SSSSSSSSSSSS.PPPP.SSSS....","...SSSSSSSSSSS.PPPKSSSS.....","...SSSSSSSSSSSSSSSSSSSS.....","..DDDDSSSSSSSSSSSSSSDDDD....",".DDDDDD..SSSSSSSS..DDDDDD...",".DDWWDD............DDWWDD...",".DDWWDD............DDWWDD...",".DDDDDD............DDDDDD...","..DDDD..............DDDD...."],"turtle":["....BBBBBB....","..BBBDBBDBBB..",".BBBBDBBDBBBB.","EHBDDDDDDDDBB.","HHYYYYYYYYYYYT","..LL......LL.."],"crab":[".C..........C.","CC..E....E..CC",".CC.E....E.CC.","..CCCCCCCCCC..",".CCCDCCCCDCCC.","..CCCCCCCCCC..",".L.L.L..L.L.L.","L..L......L..L"],"toad":["..KK.......",".KEKTTT....","TTTTTTDTT..","TTTTDTTTTT.",".TTTTTTDTTT",".TTWWTTTTTT","..LL...LLL.",".LL...LLLL."],"snake":["..........................",".NN............NNNWWWN....","NNNN.........WWNNNWWWNNN..","NENNNNW....NWWW.......NNWW","....NNWWWNNNW...........WW",".......WWNN..............."],"cat":[".EE..EE.................",".EFE.EFE................",".FFFFFFF................","FFWFFWFF................","FGFFFGFFFFFFFFFFFFF.....","NFFFFFFSFFSFFFSFFSFF....",".WWFFFSFFSFFFSFFSFFFF...","..FFSFFFFFSFFFFSFFFFFT..","..FFFFSFFFFFSFFFFSFF.TT.","..WWWWWWWWWWWWFFFFF...TS","..FF.FF......FF.FFF...TT","..FF.FF......FF..FF...ST",".FF..FF.....FF...FF....T"],"pangolin":[".........AAAAAA...........",".......AAaAAaAAAA.........",".....AAaAAaAAaAAAAA.......","...PAAAaAAaAAaAAaAAA......",".PPPPAaAAaAAaAAaAAaAAA....","PPPPPPAAAAAAAAAAAaAAaAAA..","....PP.PP....PP.PPAaAAaAAA","....PP.PP....PP.PP..AAAAAA"],"pangolin_ball":["...AAAAAA...","..AaAAaAAA..",".AAAaAAaAAA.","AAaAAaAAaAAA","AaAAaAAPPAaA","AAAaAAPPPAAA","AAaAAaAPAAaA",".AAAaAAaAAA.","..AAAAaAAA..","...AAAAAA..."],"owl_a":["WW......T..T......WW","WWWW....OOOO....WWWW",".WWWWW.OEOOEO.WWWWW.","..WWWWWOOBBOOWWWWW..","....WWWOoOOoOWWW....",".......OOoOOO.......","........O..O........"],"owl_b":["........T..T........","........OOOO........",".......OEOOEO.......","..WWWWWOOBBOOWWWWW..",".WWWWWWOoOOoOWWWWWW.","WWWW...OOoOOO...WWWW","WW......O..O......WW"],"home":["...........RRRRRRRR...........",".........RRRRRRRRRRRR.........",".......RRRRRRRRRRRRRRRR.......",".....RRRRRRRRRRRRRRRRRRRR.....","...RRRRRRRRRRRRRRRRRRRRRRRR...",".RRRRRRRRRRRRRRRRRRRRRRRRRRRR.","...AAAAAAAAAAAAAAAAAAAAAAAA...","...AAAAAAAAAAAAAAAAAALAAAAA...","...AAYYYYAAAAAAAAADDDDDAAAA...","...AAYYYYAAAAAAAAADDDDDAAAA...","...AAYYYYAAAAAAAAADDDDDAAAA...","...AAYYYYAAAAAAAAADDDDDAAAA...","...AAAAAAAAAAAAAAADDDKDAAAA...","...AAAAAAAAAAAAAAADDDDDAAAA...","...AAAAAAAAAAAAAAADDDDDAAAA...","...BBBBBBBBBBBBBBBDDDDDBBBB..."]},"pals":{"bike":{"H":"#F2C230","V":"#1A1D2B","K":"#E0A882","J":"#6C7FA8","P":"#2B3044","S":"#E6E3DA","D":"#0E1014","W":"#8A8F9C","G":"#4A5060","L":"#FFE9A8","R":"#E5383B"},"turtle":{"B":"#5A4632","D":"#3B2D20","Y":"#E3C54A","H":"#8A8A4A","E":"#F2D95C","L":"#6E6E3E","T":"#6E6E3E"},"crab":{"C":"#B4472F","D":"#7E2C1D","E":"#F4F4F0","L":"#8E3523"},"toad":{"T":"#A8875A","D":"#7A5F3C","K":"#17130F","E":"#E8C24A","W":"#E6D8B8","L":"#84683F"},"snake":{"N":"#17181C","W":"#F0EEE6","E":"#F0EEE6"},"cat":{"F":"#C99A5B","S":"#4A3320","W":"#F3EBDD","E":"#7A5632","G":"#1B1410","N":"#D98A7A","T":"#B98A4E"},"pangolin":{"A":"#9A8468","a":"#5E4E3C","P":"#C9A99A"},"pangolin_ball":{"A":"#9A8468","a":"#5E4E3C","P":"#C9A99A"},"owl_a":{"O":"#9C8266","o":"#5F4B38","W":"#7E6850","E":"#E0762A","B":"#E8D9A8","T":"#5F4B38"},"owl_b":{"O":"#9C8266","o":"#5F4B38","W":"#7E6850","E":"#E0762A","B":"#E8D9A8","T":"#5F4B38"},"home":{"R":"#7A3B2E","A":"#C9B79A","Y":"#FFD873","D":"#4A3423","K":"#E3C54A","L":"#FFF3C0","B":"#8A7B66"}}};
+const EXTRA = {
+  frog:{ pal:{G:'#7a8a4a',D:'#4f5a2c',W:'#d9d2a8',K:'#141410',E:'#e2c45a',L:'#5f6b35'}, rows:[
+    "...KK......","..KEKGG....","GGGGGGGDG..","GDGGGGDGGG.",".GGGWWGGGGG","LL.....LLL." ]},
+  green:{ pal:{G:'#4fa34a',R:'#b4472f',E:'#f2d95c'}, rows:[
+    "..........................",".GG............GGGGGGG....","GGGG.........GGGGGGGGGGG..","GEGGGGG....GGGG.......GGRR","....GGGGGGGGGG..........RR",".......GGGG..............." ]},
+  civet:{ pal:{b:'#77665a',k:'#1d1814',w:'#f2ebd9',e:'#120e0b'}, rows:[
+    "..k.k...................",".kkkkk..................","kkwkkk....bbbbbbbb......","kewkekbbbbbbbbbbbbbb....","kwwkkbbbbbbbbbbbbbbbb...",
+    ".kkbbbbbbbbbbbbbbbbbbbkk","...bbbbbbbbbbbbbbbb.kkkk","...kk.kk......kk.kk.....","...kk.kk......kk.kk....." ]},
+};
+for (const k in EXTRA){ DATA.sprites[k] = EXTRA[k].rows; DATA.pals[k] = EXTRA[k].pal; }
+DATA.sprites.pangu = DATA.sprites.toad;
+DATA.pals.pangu = Object.assign({}, DATA.pals.toad, { T:'#8c5a3c', D:'#5e3a24', W:'#c9a27a', L:'#6e452c', E:'#d4a02a' });
+DATA.sprites.habu = DATA.sprites.snake;
+DATA.pals.habu = { N:'#3e2f1e', W:'#a68b5b', E:'#e0c050' };
+
+function bake(name, tint){
+  const rows = DATA.sprites[name], pal = DATA.pals[name];
+  const w = Math.max(...rows.map(r => r.length)), h = rows.length;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  rows.forEach((r, j) => { for (let i = 0; i < r.length; i++){ const ch = r[i]; if (ch === '.' || !pal[ch]) continue; x.fillStyle = tint || pal[ch]; x.fillRect(i, j, 1, 1); } });
+  return c;
+}
+const IMG = {}, GHOST = {};
+for (const k in DATA.sprites){ IMG[k] = bake(k); GHOST[k] = bake(k, '#cfe3ff'); }
+/* 動物圖:用向量畫在高解析度的畫布上(R 倍),遊戲和解說頁共用。頭一律朝左,地面在圖的底邊。 */
+const R = 8;
+const TAU = Math.PI * 2;
+const E = (x, cx, cy, rx, ry, f, rot) => { x.fillStyle = f; x.beginPath(); x.ellipse(cx, cy, rx, ry, rot || 0, 0, TAU); x.fill(); };
+const P = (x, pts, f) => { x.fillStyle = f; x.beginPath(); x.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) x.lineTo(pts[i], pts[i + 1]); x.closePath(); x.fill(); };
+const L = (x, pts, s, w) => { x.strokeStyle = s; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) x.lineTo(pts[i], pts[i + 1]); x.stroke(); };
+const EYE = (x, cx, cy, r, iris) => { E(x, cx, cy, r, r, iris); E(x, cx, cy, r * .42, r * .8, '#120f0c'); E(x, cx - r * .35, cy - r * .4, r * .26, r * .26, 'rgba(255,255,255,.85)'); };
+
+function toadDraw(p){ return x => {
+  E(x, 23, 15.5, 6.5, 3.6, p.dark, -.15); E(x, 27, 18.6, 4, 1.3, p.dark);
+  E(x, 15.5, 11.5, 11.5, 7, p.body);
+  E(x, 14, 15.4, 8, 2.4, p.belly);
+  E(x, 7, 11, 6, 5, p.body);
+  [[12,6.8],[16,6.2],[20,7.8],[18,11],[13.5,10.4],[22.5,11.2],[24,8.8],[16.5,8.8]].forEach(([a, b]) => E(x, a, b, 1.15, 1, p.wart));
+  E(x, 11.2, 7.6, 2.8, 1.6, p.wart, .25);
+  L(x, [8.5, 14, 7.5, 18.6], p.body, 2.6); E(x, 6.6, 19.2, 2.1, .8, p.dark);
+  L(x, [1.6, 12.6, 6.2, 13.6], p.dark, .6);
+  if (p.ridge) L(x, [3.6, 8.2, 5.2, 5.7, 8.4, 5.6, 9.6, 8], '#15120d', 1.1);
+  EYE(x, 6.3, 8.4, 1.9, p.eye);
+}; }
+
+function snakeDraw(p){ return x => {
+  const n = 70, pts = [];
+  for (let i = 0; i <= n; i++){ const t = i / n, px = 7 + t * 57; pts.push([px, 7.6 + 2.3 * Math.sin(t * 6.2) * (0.4 + t * .6)]); }
+  let acc = 0;
+  for (let i = 0; i < n; i++){
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], seg = Math.hypot(x1 - x0, y1 - y0); acc += seg;
+    const t = i / n, w = 5.2 * (1 - .75 * t * t);
+    x.strokeStyle = p.color(acc, t); x.lineWidth = w; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke();
+  }
+  if (p.stripe){ x.strokeStyle = p.stripe; x.lineWidth = .7; x.beginPath(); pts.slice(2, 60).forEach(([a, b], i) => i ? x.lineTo(a, b + 1.3) : x.moveTo(a, b + 1.3)); x.stroke(); }
+  const hy = pts[0][1];
+  if (p.viper) P(x, [.6, hy + .2, 2.6, hy - 2.9, 7, hy - 2.7, 9, hy, 7, hy + 2.5, 2.6, hy + 2.5], p.head);
+  else E(x, 4.6, hy, 4.2, 2.6, p.head);
+  E(x, 2.9, hy - .9, .95, .95, p.eye); E(x, 2.9, hy - .9, .35, .7, '#0d0d0d');
+}; }
+
+const VEC = {
+  toad:{ w:30, h:20, eyes:[[6.3,8.4]], draw: toadDraw({ body:'#b08e5f', dark:'#7a5f3c', wart:'#8a6a42', belly:'#e6d8b8', eye:'#e8c24a', ridge:true }) },
+  pangu:{ w:30, h:20, eyes:[[6.3,8.4]], draw: toadDraw({ body:'#9a6040', dark:'#6a3e26', wart:'#c58a5a', belly:'#d9b892', eye:'#d9a33a', ridge:false }) },
+  frog:{ w:32, h:16, eyes:[[7,6]], draw: x => {
+    E(x, 23, 11, 6, 2.6, '#55642f', -.35); L(x, [26.5, 12, 30.6, 14.6, 25, 15.3], '#6d7c3c', 1.8); E(x, 29.6, 15.4, 2.3, .7, '#4f5a2c');
+    E(x, 15.5, 9, 11, 4.6, '#7d9049');
+    P(x, [1.6, 9.8, 5.8, 5.4, 10, 5, 11.5, 12, 4.4, 12.2], '#7d9049');
+    E(x, 14.5, 12, 8, 1.6, '#ddd6a8');
+    L(x, [6, 6.2, 25, 7], '#d6d07e', .9);
+    [[13,7.6],[18,7.2],[21.5,9.6],[16,10.4],[10.5,9.3]].forEach(([a, b]) => E(x, a, b, 1.3, .9, '#4c5a26'));
+    L(x, [9.5, 11.5, 8.2, 15.4], '#6d7c3c', 1.6);
+    L(x, [1.8, 10.2, 5.8, 11.2], '#4c5a26', .5);
+    EYE(x, 7, 6, 1.6, '#e2c45a'); } },
+  snake:{ w:66, h:12, eyes:[[2.9,6.7]], draw: snakeDraw({ head:'#141519', eye:'#2b2b2b', color:(d, t) => (d % 8.5) < 2.6 && t < .93 ? '#eeece4' : '#141519' }) },
+  habu:{ w:66, h:12, eyes:[[2.9,6.7]], draw: snakeDraw({ viper:true, head:'#8c7048', eye:'#e0c050', color:(d, t) => (d % 7.5) < 3.6 ? '#4a3622' : '#b19565' }) },
+  green:{ w:66, h:12, eyes:[[2.9,6.7]], draw: snakeDraw({ viper:true, head:'#4fa34a', eye:'#e6a13a', stripe:'#e8f0c0', color:(d, t) => t > .86 ? '#b4472f' : '#4fa34a' }) },
+  turtle:{ w:36, h:18, eyes:[[2.7,11.4]], draw: x => {
+    E(x, 9, 15.6, 2.7, 2.4, '#6e6e3e'); E(x, 27, 15.6, 2.7, 2.4, '#6e6e3e');
+    P(x, [32, 13.2, 35.5, 14.6, 32, 15.2], '#6e6e3e');
+    E(x, 7.6, 12.6, 3.2, 2.2, '#8a8a4a'); E(x, 3.8, 12, 3.6, 2.5, '#8a8a4a');
+    L(x, [1.4, 11.2, 7.4, 11.8], '#f2d95c', .8);
+    E(x, 18, 14.2, 13.5, 2.1, '#e3c54a');
+    x.fillStyle = '#5a4632'; x.beginPath(); x.ellipse(18, 13.4, 14, 10.8, 0, Math.PI, 0); x.fill();
+    x.strokeStyle = '#e3c54a'; x.lineWidth = 1.2; x.beginPath(); x.ellipse(18, 13.4, 13.4, 10.2, 0, Math.PI * 1.02, Math.PI * 1.98); x.stroke();
+    x.strokeStyle = '#7d6347'; x.lineWidth = .8;
+    [[12,4.2,11,12.6],[18,2.6,18,12.6],[24,4.2,25,12.6]].forEach(([a, b, c, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); });
+    x.beginPath(); x.moveTo(6, 9); x.quadraticCurveTo(18, 6.2, 30, 9); x.stroke();
+    EYE(x, 2.7, 11.4, .9, '#2a2a14'); } },
+  cat:{ w:58, h:34, eyes:[[6.5,11]], draw: x => {
+    const F = '#c99a5b', D = '#4a3320', W = '#f3ebdd';
+    L(x, [43, 17.5, 49, 14.2, 55.5, 12.5], F, 4.6);
+    [[47,15.2],[51,13.4],[54.6,12.6]].forEach(([a, b]) => L(x, [a - .7, b - 1.8, a + .7, b + 1.8], D, 1.3));
+    L(x, [40.5, 21, 41.5, 31.5], '#b98a4e', 3.8); L(x, [36, 21, 34.5, 31.5], F, 3.8);
+    L(x, [15, 20, 14, 31.5], '#b98a4e', 3.6); L(x, [19.5, 20, 20.5, 31.5], F, 3.6);
+    [[41.6,32],[34.4,32],[14,32],[20.6,32]].forEach(([a, b]) => E(x, a, b, 2.2, 1.1, W));
+    E(x, 29, 17, 15.5, 7.6, F);
+    E(x, 28, 22.6, 11, 2.6, W);
+    [[19,13],[24,12],[29,12.4],[34,12.8],[39,14],[22,17],[27,16.4],[32,17],[37,17.8],[42,18],[25,20.4],[31,20.6],[36,21]].forEach(([a, b], i) => E(x, a, b, 1.6, 1.2, D, i * .3));
+    E(x, 10, 12, 7.6, 6.8, F);
+    P(x, [4.6, 7.4, 4.2, 1.6, 9, 5.4], F); P(x, [11, 5.6, 13.4, .8, 15.4, 6.2], F);
+    E(x, 5.6, 4.6, .9, 1.4, D); E(x, 13.3, 3.6, .9, 1.4, D);
+    E(x, 4.4, 14.6, 3.4, 2.6, W);
+    E(x, 1.9, 13, 1.05, .85, '#d98a7a');
+    L(x, [7.6, 6.9, 9.6, 10.8], W, 1); L(x, [10.1, 6.3, 12, 10.3], W, 1);
+    L(x, [8.8, 6.5, 10.8, 10.4], D, .7); L(x, [11.4, 6.6, 13.3, 10.4], D, .6);
+    EYE(x, 6.5, 11, 1.7, '#9ab84a'); } },
+  civet:{ w:58, h:28, eyes:[[7.4,11.2]], draw: x => {
+    L(x, [42, 15.5, 50, 17.5, 56.2, 22.5], '#3b302a', 4.2);
+    L(x, [40, 19, 40.5, 26.8], '#2a221d', 3.4); L(x, [35.5, 19, 34.5, 26.8], '#2a221d', 3.4);
+    L(x, [16, 18, 15, 26.8], '#2a221d', 3.2); L(x, [20.5, 18, 21.5, 26.8], '#2a221d', 3.2);
+    E(x, 28, 15, 15.5, 7, '#7d6c5f');
+    E(x, 27, 19.6, 11, 2.2, '#8f8073');
+    E(x, 10, 12, 7, 5.6, '#4d4038');
+    P(x, [.8, 14.2, 4.8, 10.2, 9, 12.4, 6, 16.2], '#1d1814');
+    E(x, 8.4, 12, 4.6, 3.4, '#1d1814');
+    L(x, [2.2, 13, 8.6, 8.4, 13.2, 7.4], '#f2ebd9', 1.5);
+    E(x, 10.4, 14.6, 2.6, 1.4, '#e8e0cf');
+    E(x, 13.4, 7.4, 1.9, 2.3, '#1d1814');
+    E(x, 1.2, 14.2, .8, .7, '#0c0a08');
+    EYE(x, 7.4, 11.2, 1.3, '#d9c070'); } },
+  pangolin:{ w:62, h:22, eyes:[], draw: x => {
+    x.save(); x.beginPath(); x.moveTo(8, 15); x.quadraticCurveTo(20, 1, 40, 3.6); x.quadraticCurveTo(58, 7, 61.4, 17.6);
+    x.lineTo(53, 17.6); x.quadraticCurveTo(40, 15.5, 30, 17.4); x.lineTo(8, 17.4); x.closePath();
+    x.fillStyle = '#a08a6c'; x.fill(); x.clip();
+    x.strokeStyle = '#5e4e3c'; x.lineWidth = .7;
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 15; c++){ const cx = 8 + c * 3.8 + (r % 2) * 1.9, cy = 2 + r * 3.1; x.beginPath(); x.arc(cx, cy, 2.1, .15 * Math.PI, .85 * Math.PI); x.stroke(); }
+    x.restore();
+    P(x, [.4, 15.4, 5.6, 11, 11, 11.6, 10.4, 17.4], '#c9a99a');
+    E(x, 14.5, 19, 2.5, 2.4, '#6d5536'); E(x, 35, 19, 2.5, 2.4, '#6d5536');
+    L(x, [12.4, 21, 11, 21.6], '#3a2e22', .5); L(x, [33, 21, 31.6, 21.6], '#3a2e22', .5);
+    E(x, 5.2, 13, .65, .65, '#1a140e'); } },
+  pangolin_ball:{ w:24, h:22, eyes:[], draw: x => {
+    x.save(); x.beginPath(); x.arc(12, 11, 10.6, 0, TAU); x.fillStyle = '#a08a6c'; x.fill(); x.clip();
+    x.strokeStyle = '#5e4e3c'; x.lineWidth = .7;
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++){ const cx = 1 + c * 3.4 + (r % 2) * 1.7, cy = 1 + r * 3; x.beginPath(); x.arc(cx, cy, 1.9, .15 * Math.PI, .85 * Math.PI); x.stroke(); }
+    x.restore();
+    x.strokeStyle = '#8a7558'; x.lineWidth = 3.2; x.beginPath(); x.arc(12, 11, 7.8, .9, 2.4); x.stroke(); } },
+  crab:{ w:32, h:20, eyes:[], draw: x => {
+    const C = '#cf5a33', D = '#8e3523';
+    [[9,12,4,15,2,19.5],[10.5,13.5,6.5,17,5.5,19.8],[12.5,14.5,10,18,9.6,19.8]].forEach(a => { L(x, a, D, 1.3); L(x, [32 - a[0], a[1], 32 - a[2], a[3], 32 - a[4], a[5]], D, 1.3); });
+    E(x, 16, 11.2, 10.2, 6, C); E(x, 16, 9.8, 7.6, 3.4, '#e07a43');
+    E(x, 4.6, 7.4, 4, 3, '#e07a43', -.4); E(x, 27.4, 7.4, 4, 3, '#e07a43', .4);
+    L(x, [2, 5.4, .8, 3], D, 1); L(x, [30, 5.4, 31.2, 3], D, 1);
+    L(x, [12.6, 6.6, 11.6, 2.8], D, .9); L(x, [19.4, 6.6, 20.4, 2.8], D, .9);
+    E(x, 11.5, 2.4, 1.3, 1.3, '#f4f4f0'); E(x, 20.5, 2.4, 1.3, 1.3, '#f4f4f0');
+    E(x, 11.5, 2.4, .6, .6, '#111'); E(x, 20.5, 2.4, .6, .6, '#111'); } },
+  owl_a:{ w:46, h:22, eyes:[[20.6,9],[25.4,9]], draw: x => owlDraw(x, true) },
+  owl_b:{ w:46, h:22, eyes:[[20.6,9],[25.4,9]], draw: x => owlDraw(x, false) },
+};
+function owlDraw(x, up){
+  const W = '#86704f', B = '#a68b67';
+  if (up){ P(x, [18, 10, 2, 1, 3.6, 7, 9, 10.4, 16, 15.5], W); P(x, [28, 10, 44, 1, 42.4, 7, 37, 10.4, 30, 15.5], W);
+    [[6,4,14,12],[10,4.6,16,13.4]].forEach(([a, b, c, d]) => { L(x, [a, b, c, d], '#5f4b38', .6); L(x, [46 - a, b, 46 - c, d], '#5f4b38', .6); }); }
+  else { P(x, [17, 11, 1.4, 17.6, 5, 20.6, 11, 18.6, 17, 15.5], W); P(x, [29, 11, 44.6, 17.6, 41, 20.6, 35, 18.6, 29, 15.5], W);
+    [[6,18,15,13],[10,18.6,16,14.4]].forEach(([a, b, c, d]) => { L(x, [a, b, c, d], '#5f4b38', .6); L(x, [46 - a, b, 46 - c, d], '#5f4b38', .6); }); }
+  E(x, 23, 13, 6.6, 7.6, B);
+  [[21,15],[25,15],[23,17.6],[20.4,12.4],[25.6,12.4]].forEach(([a, b]) => L(x, [a - .6, b - .8, a + .6, b + .8], '#5f4b38', .6));
+  P(x, [18.4, 7.4, 18, 2.8, 21, 5.8], B); P(x, [27.6, 7.4, 28, 2.8, 25, 5.8], B);
+  E(x, 23, 9.2, 5.4, 4, '#cdb48f');
+  EYE(x, 20.6, 9, 1.65, '#e0762a'); EYE(x, 25.4, 9, 1.65, '#e0762a');
+  P(x, [22.2, 10.6, 23.8, 10.6, 23, 12.6], '#3a2e22');
+}
+function bakeVec(name, ghost){
+  const v = VEC[name], c = document.createElement('canvas');
+  c.width = Math.ceil(v.w * R); c.height = Math.ceil(v.h * R);
+  const x = c.getContext('2d'); x.scale(R, R); v.draw(x);
+  if (ghost){ x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#cfe3ff'; x.fillRect(0, 0, c.width, c.height); }
+  c.bw = v.w; c.bh = v.h; return c;
+}
+
+for (const k in VEC){ IMG[k] = bakeVec(k); GHOST[k] = bakeVec(k, true); }
+const BW = im => im.bw || im.width, BH = im => im.bh || im.height;
+
+
+/* ════════════════════════════════════════════════════════
+   物種:spr 圖、len 實際長度(公尺)、v 橫越速度(公尺/秒)、w 出現權重(爬蟲兩棲較高)
+   ════════════════════════════════════════════════════════ */
+const SP = {
+  toad:{ name:'黑眶蟾蜍', tag:'兩棲類', spr:'toad', len:.12, v:.45, hop:true, w:3, eyes:[[2,1]], shine:'#e9dc9a',
+    who:'台灣平地到低海拔最常見的蟾蜍,眼睛周圍有一圈黑色的稜脊。',
+    why:'下雨的溫暖夜晚會大量出現在路面上覓食、移動。體型小、顏色又像柏油,騎士常常壓過去了都不知道。' },
+  pangu:{ name:'盤古蟾蜍', tag:'兩棲類|台灣特有種', spr:'pangu', len:.13, v:.4, hop:true, w:2, eyes:[[2,1]], shine:'#e9c98a',
+    who:'台灣特有的蟾蜍,從平地到高海拔山區都有,皮膚上有許多疣粒。',
+    why:'秋冬是牠們的繁殖季,常在寒冷的雨夜成群移動到水邊,這時山路上很容易出現被輾過的盤古蟾蜍。' },
+  frog:{ name:'澤蛙', tag:'兩棲類', spr:'frog', len:.1, v:.55, hop:true, w:2, eyes:[[3,1]], shine:'#e8e0a0',
+    who:'稻田、水溝邊最常見的蛙類之一,叫聲像「給、給、給」。',
+    why:'雨後的夜晚會在路面上活動,捕食被路燈吸引來的昆蟲。' },
+  snake:{ name:'雨傘節', tag:'爬蟲類|毒蛇', spr:'snake', len:.9, v:.5, w:2, eyes:[[1,3]],
+    who:'黑白相間的夜行性毒蛇,通常不會主動攻擊人。',
+    why:'蛇是變溫動物,夜裡會爬到還留著白天餘溫的柏油路上。黑白的身體在燈光下很顯眼,在暗處幾乎看不見。' },
+  habu:{ name:'龜殼花', tag:'爬蟲類|毒蛇', spr:'habu', len:.9, v:.45, w:2, eyes:[[1,3]],
+    who:'夜行性毒蛇,背上的深色斑紋像龜殼。',
+    why:'路殺社 2012 到 2017 年的統計中,記錄到 1,562 隻龜殼花被路殺,是記錄最多的物種之一。' },
+  green:{ name:'赤尾青竹絲', tag:'爬蟲類|毒蛇', spr:'green', len:.6, v:.4, w:2, eyes:[[1,3]],
+    who:'全身翠綠、尾端紅褐色的毒蛇,常在溪邊樹叢活動。',
+    why:'牠會在夜間移動覓食,穿越溪谷旁的山區道路。' },
+  turtle:{ name:'食蛇龜', tag:'爬蟲類|保育類', spr:'turtle', len:.18, v:.12, w:2, eyes:[[0,3]], shine:'#f2d95c',
+    who:'住在低海拔森林的陸龜,腹甲可以完全闔上。名字裡有蛇,但牠其實不吃蛇。',
+    why:'牠走得很慢,橫越一條馬路要花很久,闔上殼也擋不住車輪。' },
+  cat:{ name:'石虎', tag:'哺乳類|瀕臨絕種保育類', spr:'cat', len:.65, v:1.3, w:1, eyes:[[1,4],[5,4]], shine:'#c9ff7a', freeze:true,
+    who:'台灣僅存的原生野生貓科動物,估計全台只剩 500 隻左右,主要住在苗栗、台中、南投的淺山。',
+    why:'牠的活動範圍常被道路切開,覓食時不得不穿越馬路。被車燈照到時,牠可能會愣在原地。' },
+  pangolin:{ name:'穿山甲', tag:'哺乳類|保育類', spr:'pangolin', len:.7, v:.35, w:1, curl:true,
+    who:'夜行性,用長長的舌頭舔食螞蟻和白蟻。',
+    why:'遇到危險會縮成一顆球。這招對掠食者很有效,對車子完全沒用。' },
+  civet:{ name:'白鼻心', tag:'哺乳類', spr:'civet', len:.7, v:1.6, w:1, eyes:[[1,3],[4,3]], shine:'#ffe08a',
+    who:'從額頭到鼻尖有一道白色條紋,夜行性,很會爬樹,最愛吃果實。',
+    why:'牠會下到地面穿越道路,在樹林和果園之間來回覓食。' },
+  crab:{ name:'陸蟹', tag:'甲殼類', spr:'crab', len:.12, v:.5, w:1, wiggle:true,
+    who:'住在海岸林裡的螃蟹,墾丁是台灣陸蟹種類最多的地方。',
+    why:'繁殖季時,抱卵的母蟹必須穿越海岸公路,到海邊釋放幼體。' },
+  owl:{ name:'領角鴞', tag:'鳥類|保育類', spr:'owl_a', fly:true, len:.45, v:3.2, w:1, alt:1.0, eyes:[[8,2],[11,2]], shine:'#ffb36b',
+    who:'住在淺山和都市公園的小型貓頭鷹。',
+    why:'牠會沿著道路低飛,捕捉被燈光吸引的昆蟲和路邊的老鼠,結果自己飛進車流。' },
+};
+for (const k in SP){ const v = VEC[SP[k].spr]; if (v) SP[k].eyes = v.eyes.length ? v.eyes : null; }
+const SP_KEYS = Object.keys(SP);
+const HERPS = ['toad','pangu','frog','snake','habu','green'];
+
+/* ════════════════════════════════════════════════════════
+   小工具
+   ════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+function spriteCanvas(name, px, ghost){
+  const src = (ghost ? GHOST : IMG)[name], c = document.createElement('canvas');
+  c.width = src.width; c.height = src.height; c.getContext('2d').drawImage(src, 0, 0);
+  if (px){ c.style.width = BW(src) * px + 'px'; c.style.height = BH(src) * px + 'px'; }
+  return c;
+}
+(() => { const c = $('startSign'), s = IMG.cat; c.width = s.width; c.height = s.height; c.style.width = BW(s) * 1.6 + 'px'; c.style.height = BH(s) * 1.6 + 'px'; c.getContext('2d').drawImage(s, 0, 0); })();
+
+/* ════════════════════════════════════════════════════════
+   畫面切換與停留時間
+   ════════════════════════════════════════════════════════ */
+let curScr = null, t0 = 0, RUN = null;
+function flushDwell(){
+  if (curScr && RUN && !document.hidden){ const key = RUN.stage || curScr; RUN.dwellMs[key] = (RUN.dwellMs[key] || 0) + (performance.now() - t0); }
+  t0 = performance.now();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushDwell(); else t0 = performance.now(); });
+function show(id, stage){
+  flushDwell();
+  document.querySelectorAll('.scr').forEach(s => s.hidden = s.id !== id);
+  curScr = id; if (RUN) RUN.stage = stage || id.replace('s-', '');
+  t0 = performance.now(); window.scrollTo(0, 0);
+  const h = $(id).querySelector('h1'); if (h){ h.tabIndex = -1; try { h.focus({ preventScroll:true }); } catch (e) {} }
+}
+function dwellSec(){ const o = {}; for (const k in RUN.dwellMs) o[k] = Math.round(RUN.dwellMs[k] / 100) / 10; return o; }
+
+/* ════════════════════════════════════════════════════════
+   儲存
+   ════════════════════════════════════════════════════════ */
+/* 把 Apps Script 部署後得到的網址貼在這裡(以 /exec 結尾) */
+const API_URL = 'https://script.google.com/macros/s/AKfycbz3Vs01XfaaIKY4d5dxyVjgtZYH0G2oPaerkDncVTTua45rU_eLU2Mg1efF6OOfEg5H/exec';
+const API_OK = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API_URL);
+
+let saveOK = null;
+const saveNote = $('saveNote'), inNick = $('inNick');
+function setSave(state, msg){ saveOK = state; saveNote.textContent = msg; saveNote.classList.toggle('bad', state === false); }
+let ready = true;
+function enableStart(){ ready = true; checkStart(); }
+const UID = (() => {
+  const make = () => 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  try { let v = localStorage.getItem('yelu.device'); if (!v){ v = make(); localStorage.setItem('yelu.device', v); } return v; }
+  catch (e){ return make(); }
+})();
+setSave(API_OK ? true : false, API_OK ? '作答紀錄會自動儲存。' : '尚未設定儲存網址,可以作答,但紀錄不會進入後台。');
+
+let saving = Promise.resolve();
+function persist(){
+  if (!API_OK || !RUN) return;
+  flushDwell();
+  const snap = JSON.parse(JSON.stringify(Object.assign({}, RUN, { dwell: dwellSec(), dwellMs: undefined, stage: undefined })));
+  snap.savedAt = Date.now(); snap.uid = UID;
+  const body = JSON.stringify({ id: snap.id, row: flatRow(snap), raw: snap });
+  saving = saving.then(async () => {
+    const res = await fetch(API_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body, keepalive: body.length < 60000 });
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || 'save');
+    if (saveOK !== true) setSave(true, '作答紀錄會自動儲存。');
+  }).catch(e => { setSave(false, '剛才的紀錄沒有存到,請確認網路後繼續,下一步會再試一次。'); });
+}
+
+/* ════════════════════════════════════════════════════════
+   開始與背景調查
+   ════════════════════════════════════════════════════════ */
+function checkStart(){ $('btnStart').disabled = !(ready && inNick.value.trim()); }
+inNick.addEventListener('input', checkStart);
+$('startForm').addEventListener('submit', e => {
+  e.preventDefault(); if ($('btnStart').disabled) return;
+  RUN = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), startedAt: Date.now(),
+    nick: inNick.value.trim().slice(0, 20), group: $('inGroup').value.trim().slice(0, 20),
+    qv: QV, bg:null, pre:null, game:null, post:null, done:false, dwellMs:{} };
+  buildBg(); show('s-bg', 'bg');
+});
+
+function buildBg(){
+  for (const key in BG){
+    const d = BG[key], fs = $(d.el);
+    fs.querySelectorAll('label').forEach(l => l.remove());
+    d.opts.forEach((o, i) => {
+      const l = document.createElement('label'); l.className = 'choice';
+      l.innerHTML = '<input type="' + (d.multi ? 'checkbox' : 'radio') + '" name="' + d.name + '" id="' + d.name + i + '" value="' + esc(o) + '"><span>' + esc(o) + '</span>';
+      fs.appendChild(l);
+    });
+  }
+  checkBg();
+}
+function bgVal(d){ return [...document.querySelectorAll('input[name="' + d.name + '"]:checked')].map(i => i.value); }
+$('bgForm').addEventListener('change', e => {
+  const t = e.target;
+  for (const key in BG){ const d = BG[key];
+    if (d.multi && t.name === d.name && t.checked){
+      document.querySelectorAll('input[name="' + d.name + '"]').forEach(i => {
+        if (t.value === d.none ? i.value !== d.none : i.value === d.none) i.checked = false;
+      });
+    }
+  }
+  checkBg();
+});
+function checkBg(){ $('btnBg').disabled = !Object.values(BG).every(d => bgVal(d).length); }
+$('bgForm').addEventListener('submit', e => {
+  e.preventDefault(); if ($('btnBg').disabled) return;
+  RUN.bg = { age: bgVal(BG.age)[0], license: bgVal(BG.license), bio: bgVal(BG.bio) };
+  persist(); startQuiz('pre');
+});
+
+/* ════════════════════════════════════════════════════════
+   前測、後測
+   ════════════════════════════════════════════════════════ */
+let Q = null;
+function startQuiz(phase){
+  Q = { phase, i:0, ans: new Array(ITEMS.length).fill(null) };
+  $('qPhase').textContent = phase === 'pre' ? '前測' : '後測';
+  $('qIntro').textContent = phase === 'pre' ? '先憑你現在的想法作答,不知道就選最接近的。' : '題目和前測不同,請依你現在的理解作答。';
+  show('s-quiz', phase); renderQ();
+}
+function itemView(it, phase){ return it.type === 'likert' ? { q: it[phase] || it.q } : it[phase]; }
+function renderQ(){
+  const it = ITEMS[Q.i], v = itemView(it, Q.phase), box = $('qOpts');
+  $('qCount').textContent = '第 ' + (Q.i + 1) + ' / ' + ITEMS.length + ' 題';
+  $('qBar').style.width = (Q.i / ITEMS.length * 100) + '%';
+  $('qText').textContent = v.q;
+  box.innerHTML = '';
+  if (it.type === 'mc'){
+    v.o.forEach((o, k) => {
+      const l = document.createElement('label'); l.className = 'choice';
+      l.innerHTML = '<input type="radio" name="qa" id="qa' + k + '" value="' + k + '"><span>' + esc(o) + '</span>';
+      box.appendChild(l);
+    });
+  } else {
+    const g = document.createElement('div'); g.className = 'likert'; g.setAttribute('role', 'radiogroup');
+    for (let k = 1; k <= 5; k++){ const l = document.createElement('label'); l.title = LIKERT[k - 1];
+      l.innerHTML = '<input type="radio" name="qa" id="qa' + k + '" value="' + k + '" aria-label="' + k + ' 分,' + LIKERT[k - 1] + '">' + k; g.appendChild(l); }
+    box.appendChild(g);
+    const ends = document.createElement('div'); ends.className = 'likert-ends'; ends.innerHTML = '<span>1 非常不同意</span><span>5 非常同意</span>';
+    box.appendChild(ends);
+  }
+  const prev = Q.ans[Q.i];
+  if (prev != null){ const inp = box.querySelector('input[value="' + prev + '"]'); if (inp) inp.checked = true; }
+  $('qNext').disabled = prev == null;
+  $('qNext').textContent = Q.i === ITEMS.length - 1 ? '送出' : '下一題';
+  $('qBack').style.visibility = Q.i ? 'visible' : 'hidden';
+}
+$('qOpts').addEventListener('change', e => { Q.ans[Q.i] = +e.target.value; $('qNext').disabled = false; });
+$('qBack').addEventListener('click', () => { if (Q.i){ Q.i--; renderQ(); } });
+$('qForm').addEventListener('submit', e => {
+  e.preventDefault(); if (Q.ans[Q.i] == null) return;
+  if (Q.i < ITEMS.length - 1){ Q.i++; renderQ(); window.scrollTo(0, 0); return; }
+  const res = score(Q.phase, Q.ans);
+  if (Q.phase === 'pre'){ RUN.pre = res; persist(); show('s-howto', 'howto'); }
+  else { RUN.post = res; RUN.done = true; RUN.improve = res.mc - RUN.pre.mc; persist(); showResult(); }
+});
+function score(phase, ans){
+  let mc = 0, mcN = 0, lk = 0, lkN = 0; const byGoal = {};
+  ITEMS.forEach((it, i) => {
+    const g = byGoal[it.goal] || (byGoal[it.goal] = { mc:0, mcN:0, lk:0, lkN:0 });
+    if (it.type === 'mc'){ const ok = ans[i] === it[phase].a; mc += ok; mcN++; g.mc += ok; g.mcN++; }
+    else { const v = lkVal(it, phase, ans[i]); lk += v; lkN++; g.lk += v; g.lkN++; }
+  });
+  return { answers: ans.slice(), mc, mcN, likert: lkN ? Math.round(lk / lkN * 100) / 100 : null, byGoal };
+}
+
+/* ════════════════════════════════════════════════════════
+   遊戲
+   ════════════════════════════════════════════════════════ */
+const GOAL_M = 700, BASE = 40, MAX = 80, MIN = 10, DOOM_KMH = 60;
+const LANES = [-3.4, 0, 3.4], ROAD = 5.1, CAMH = 1.1;
+const VIS = 30, NEAR = 6;   // 近光燈約照亮 30 公尺;不開燈只看得到大約 6 公尺
+const stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d');
+const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+let LW = 240, LH = 200, HY = 80, F = 250, U = 1;
+const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const G = { state:'off' };
+function resetGame(){
+  Object.assign(G, { state:'play', t:0, pos:0, kmh:BASE, lane:1, camX:0, light:false, lightAmt:0, gas:false, brake:false,
+    animals:[], nextSpawn:42, lastDoom:-9, kills:[], passed:0, maxKmh:BASE, litTime:0, flash:0, shake:0, homeT:0, ghosts:[], lastType:'' });
+  syncLight(); $('cLight').classList.add('nudge');
+  toast('太暗了?試試車燈');
+}
+function fit(){
+  const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
+  LW = 240; LH = clamp(Math.round(LW * r.height / r.width), 130, 420);
+  U = clamp(r.width * Math.min(window.devicePixelRatio || 1, 2.5), 240, 1200) / LW;
+  cv.width = Math.round(LW * U); cv.height = Math.round(LH * U); mask.width = cv.width; mask.height = cv.height;
+  HY = Math.round(LH * .42); F = LW * 1.05;
+}
+new ResizeObserver(() => { if (curScr === 's-game') fit(); }).observe(stage);
+
+function pickType(){
+  let pool = SP_KEYS.filter(k => k !== G.lastType && !(k === 'crab' && G.pos < 150));
+  let tot = 0; const ws = pool.map(k => (tot += SP[k].w, SP[k].w));
+  let r = Math.random() * tot;
+  for (let i = 0; i < pool.length; i++){ r -= ws[i]; if (r <= 0) return pool[i]; }
+  return pool[0];
+}
+function spawn(wz, type, doom){
+  const s = SP[type], dir = Math.random() < .5 ? 1 : -1;
+  const startX = -dir * (ROAD + .8);
+  const p = doom ? 0 : (s.v < .6 ? .1 + Math.random() * .7 : Math.random() * .25);
+  G.animals.push({ type, wz, x: doom ? G.camX : startX + dir * p * 2 * ROAD, dir, doom:!!doom, t: Math.random() * 3,
+    frozen:false, curled:false, hit:false, done:false });
+  G.lastType = type;
+}
+function changeLane(d){ if (G.state !== 'play') return; G.lane = clamp(G.lane + d, 0, 2); }
+function setLight(on){ G.light = on; syncLight(); if (on) $('cLight').classList.remove('nudge'); }
+function syncLight(){ $('cLight').setAttribute('aria-pressed', String(!!G.light)); $('cLightState').textContent = G.light ? '開' : '關'; }
+
+let toastT = 0;
+function toast(msg, hit){ const el = $('toast'); el.textContent = msg; el.classList.toggle('hit', !!hit); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
+
+function hitAnimal(a){
+  a.hit = true; G.kills.push({ type:a.type, kmh:Math.round(G.kmh), light:G.light, doom:a.doom, m:Math.round(G.pos) });
+  G.ghosts.push({ type:a.type, t:0, side: G.ghosts.length % 2 });
+  G.flash = .35; G.shake = .3;
+  toast((a.doom ? '騎太快,來不及看見牠。' : '') + '撞死了一隻' + SP[a.type].name, true);
+  try { navigator.vibrate && navigator.vibrate(90); } catch (e) {}
+}
+
+function update(dt){
+  G.t += dt;
+  G.lightAmt += ((G.light ? 1 : 0) - G.lightAmt) * Math.min(1, dt * 14);
+  G.flash = Math.max(0, G.flash - dt); G.shake = Math.max(0, G.shake - dt);
+  for (const g of G.ghosts) g.t += dt;
+  if (G.state === 'play'){
+    if (G.brake) G.kmh = Math.max(MIN, G.kmh - 60 * dt);
+    else if (G.gas) G.kmh = Math.min(MAX, G.kmh + 22 * dt);
+    else G.kmh += (G.kmh > BASE ? -20 : 15) * dt, G.kmh = G.kmh > BASE - .5 && G.kmh < BASE + .5 ? BASE : G.kmh;
+    G.maxKmh = Math.max(G.maxKmh, G.kmh);
+    if (G.light) G.litTime += dt;
+    const v = G.kmh / 3.6;
+    G.pos += v * dt;
+    G.camX += (LANES[G.lane] - G.camX) * Math.min(1, dt * 9);
+
+    if (G.kmh >= DOOM_KMH && G.t - G.lastDoom > 2.2 && G.pos < GOAL_M - 30){
+      G.lastDoom = G.t;
+      spawn(G.pos + Math.max(4, v * .45), HERPS[Math.floor(Math.random() * HERPS.length)], true);
+    }
+    while (G.nextSpawn < G.pos + 75 && G.nextSpawn < GOAL_M - 25){ spawn(G.nextSpawn, pickType(), false); G.nextSpawn += 26 + Math.random() * 18; }
+
+    for (const a of G.animals){
+      const s = SP[a.type], z = a.wz - G.pos; a.t += dt;
+      if (a.hit) continue;
+      if (a.doom){ a.x += (G.camX - a.x) * Math.min(1, dt * 12); }
+      else {
+        const lit = G.light && z < VIS && z > 0;
+        if (s.freeze && lit && z < 22) a.frozen = true;
+        if (s.curl && lit && z < 18) a.curled = true;
+        let vx = s.v;
+        if (a.frozen || a.curled) vx = 0;
+        if (s.hop){ const ph = a.t % 1.6; vx = ph < .4 ? s.v * 3 : 0; }
+        if (s.wiggle) vx = s.v * (.6 + Math.sin(a.t * 2.3));
+        a.x += a.dir * vx * dt;
+      }
+      if (!a.done && z < .9 && z > -.6){
+        const half = Math.max(.25, s.len / 2);
+        if (Math.abs(a.x - G.camX) < .7 + half){ hitAnimal(a); continue; }
+      }
+      if (!a.done && z < -.6){ a.done = true; if (Math.abs(a.x) < ROAD + .5) G.passed++; }
+    }
+    G.animals = G.animals.filter(a => a.wz - G.pos > -3 && Math.abs(a.x) < ROAD + 3);
+    if (G.pos >= GOAL_M){ G.state = 'home'; G.homeT = 0; setGas(false); setBrake(false); }
+  } else if (G.state === 'home'){
+    G.homeT += dt; G.kmh = Math.max(0, G.kmh - 40 * dt); G.pos += G.kmh / 3.6 * dt;
+    if (G.homeT > 1.8) endGame();
+  }
+}
+
+/* 投影:世界座標(x 橫向公尺,z 前方距離公尺)→ 畫面 */
+const sx = (x, z) => LW / 2 + (x - G.camX) * F / z;
+const sy = (z, alt) => HY + (CAMH - (alt || 0)) * F / z;
+
+function drawScene(){
+  const c = ctx;
+  c.setTransform(U, 0, 0, U, 0, 0);
+  let ox = 0, oy = 0;
+  if (G.shake > 0 && !reduceMotion){ ox = (Math.random() - .5) * 4; oy = (Math.random() - .5) * 4; }
+  c.setTransform(U, 0, 0, U, ox * U, oy * U);
+  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+  // 天空與山
+  const sky = c.createLinearGradient(0, 0, 0, HY);
+  sky.addColorStop(0, '#060916'); sky.addColorStop(1, '#1a2550');
+  c.fillStyle = sky; c.fillRect(-4, -4, LW + 8, HY + 6);
+  for (let i = 0; i < 40; i++){ c.fillStyle = 'rgba(220,228,255,' + (.3 + .6 * Math.abs(Math.sin(G.t * (.5 + rnd(i)) + i))) + ')';
+    c.fillRect(rnd(i * 3 + 1) * LW, rnd(i * 3 + 2) * (HY - 18), .6, .6); }
+  c.fillStyle = '#efe8cd'; c.beginPath(); c.arc(LW * .8, HY * .28, 6, 0, 7); c.fill();
+  c.fillStyle = '#1a2550'; c.beginPath(); c.arc(LW * .8 + 3, HY * .28 - 2, 5.5, 0, 7); c.fill();
+  for (let x = -2; x < LW + 2; x += 2){
+    const wx = x - G.camX * 2;
+    const h1 = 14 + 9 * Math.sin(wx * .03) + 5 * Math.sin(wx * .071 + 1);
+    c.fillStyle = '#131d3d'; c.fillRect(x, HY - h1, 2, h1);
+    const h2 = 7 + 5 * Math.sin(wx * .05 + 2) + 3 * Math.sin(wx * .13);
+    c.fillStyle = '#0d1630'; c.fillRect(x, HY - h2, 2, h2);
+  }
+  // 地面:逐列畫出路面、車道線、路肩
+  for (let y = HY + 1 / U; y < LH + 2; y += 1 / U){
+    const z = CAMH * F / (y - HY);
+    c.fillStyle = (Math.floor((z + G.pos) / 3) % 2) ? '#173a26' : '#143422';
+    c.fillRect(-4, y, LW + 8, 1 / U + .05);
+    const l = sx(-ROAD, z), r = sx(ROAD, z);
+    c.fillStyle = '#3a3e4c'; c.fillRect(l, y, r - l, 1 / U + .05);
+    const lw = Math.max(1 / U, .14 * F / z), rh = 1 / U + .05;
+    c.fillStyle = '#d9d5c4';
+    c.fillRect(sx(-ROAD + .25, z), y, lw, rh); c.fillRect(sx(ROAD - .25, z) - lw, y, lw, rh);
+    if ((Math.floor((z + G.pos) / 4)) % 2 === 0){
+      c.fillRect(sx(-1.7, z) - lw / 2, y, lw, rh); c.fillRect(sx(1.7, z) - lw / 2, y, lw, rh);
+    }
+  }
+  // 路邊物件與動物,由遠到近
+  const items = [];
+  const seg = 9, first = Math.floor(G.pos / seg);
+  for (let i = first + 1; i < first + 13; i++){
+    const wz = i * seg, z = wz - G.pos; if (z < .8) continue;
+    for (const side of [-1, 1]){
+      const k = i * 2 + (side > 0 ? 1 : 0);
+      items.push({ z, kind:'tree', x: side * (ROAD + 2 + rnd(k) * 5), h: 4 + rnd(k + 9) * 5, k });
+    }
+  }
+  const pseg = 12, pf = Math.floor(G.pos / pseg);
+  for (let i = pf + 1; i < pf + 10; i++){ const z = i * pseg - G.pos; if (z < .8) continue;
+    items.push({ z, kind:'post', x: -(ROAD + .5) }); items.push({ z, kind:'post', x: ROAD + .5 }); }
+  for (let m = 120; m < GOAL_M; m += 200){ const z = m - G.pos; if (z > .8 && z < 90) items.push({ z, kind:'sign', x: ROAD + 1.2 }); }
+  const hz = GOAL_M + 14 - G.pos; if (hz > .8 && hz < 110) items.push({ z: hz, kind:'house', x: ROAD + 5 });
+  for (const a of G.animals){ const z = a.wz - G.pos; if (z > .3 && !a.hit) items.push({ z, kind:'animal', a }); }
+  items.sort((p, q) => q.z - p.z);
+  for (const it of items){
+    const z = it.z;
+    if (it.kind === 'tree'){
+      const bx = sx(it.x, z), by = sy(z), w = 2.4 * F / z, h = it.h * F / z;
+      c.fillStyle = rnd(it.k) > .5 ? '#10291c' : '#0c2116';
+      c.beginPath(); c.moveTo(bx, by - h); c.lineTo(bx + w, by - h * .2); c.lineTo(bx - w, by - h * .2); c.fill();
+      c.fillStyle = '#2a2219'; c.fillRect(bx - w * .08, by - h * .22, Math.max(1, w * .16), h * .22);
+    } else if (it.kind === 'post'){
+      const bx = sx(it.x, z), by = sy(z), h = .8 * F / z, w = Math.max(1, .1 * F / z);
+      c.fillStyle = '#8a8f9c'; c.fillRect(bx - w / 2, by - h, w, h);
+    } else if (it.kind === 'sign'){
+      const bx = sx(it.x, z), by = sy(z), s = .9 * F / z, pole = 2 * F / z;
+      c.fillStyle = '#6a7186'; c.fillRect(bx - Math.max(.5, s * .05), by - pole, Math.max(1, s * .1), pole);
+      c.save(); c.translate(bx, by - pole - s * .5); c.rotate(Math.PI / 4);
+      c.fillStyle = '#15161c'; c.fillRect(-s / 2, -s / 2, s, s); c.fillStyle = '#f6c21c'; c.fillRect(-s * .42, -s * .42, s * .84, s * .84); c.restore();
+    } else if (it.kind === 'house'){
+      const img = IMG.home, s = 6 / img.width * F / z;
+      c.imageSmoothingEnabled = false; c.drawImage(img, sx(it.x, z) - img.width * s / 2, sy(z) - img.height * s, img.width * s, img.height * s); c.imageSmoothingEnabled = true;
+    } else {
+      const a = it.a, s = SP[a.type];
+      let name = s.spr; if (a.type === 'owl') name = Math.floor(a.t * 6) % 2 ? 'owl_b' : 'owl_a';
+      if (a.type === 'pangolin' && a.curled) name = 'pangolin_ball';
+      const img = IMG[name], scale = s.len * 2.2 / BW(IMG[s.spr]) * F / z;
+      const w = BW(img) * scale, h = BH(img) * scale;
+      const alt = (s.alt || 0) + (s.hop ? Math.max(0, Math.sin((a.t % 1.6) / .4 * Math.PI)) * .06 * ((a.t % 1.6) < .4) : 0);
+      const x0 = sx(a.x, z) - w / 2, y0 = sy(z, alt) - h;
+      c.save();
+      if (a.dir > 0 && !a.doom){ c.translate(x0 + w, 0); c.scale(-1, 1); c.drawImage(img, 0, y0, w, h); }
+      else c.drawImage(img, x0, y0, w, h);
+      c.restore();
+      a._box = { x0, y0, w, h, scale, flip: a.dir > 0 && !a.doom, name };
+    }
+  }
+  // 黑暗:只有車燈照到和車頭附近看得見
+  const m = mctx; m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = 'source-over';
+  m.clearRect(0, 0, mask.width, mask.height); m.setTransform(U, 0, 0, U, 0, 0);
+  const top = HY - 30;
+  const dg = m.createLinearGradient(0, top, 0, HY + 4);
+  dg.addColorStop(0, 'rgba(3,5,12,0)'); dg.addColorStop(1, 'rgba(3,5,12,.96)');
+  m.fillStyle = dg; m.fillRect(0, top, LW, LH - top);
+  m.globalCompositeOperation = 'destination-out';
+  const yNear = sy(NEAR);
+  const ng = m.createLinearGradient(0, LH, 0, yNear);
+  ng.addColorStop(0, 'rgba(0,0,0,.85)'); ng.addColorStop(1, 'rgba(0,0,0,0)');
+  m.fillStyle = ng; m.fillRect(0, yNear, LW, LH - yNear);
+  if (G.lightAmt > .01){
+    const yVis = sy(VIS), yFar = sy(VIS * 1.35);
+    const bg = m.createLinearGradient(0, LH, 0, yFar);
+    bg.addColorStop(0, 'rgba(0,0,0,' + .95 * G.lightAmt + ')');
+    bg.addColorStop((LH - yVis) / (LH - yFar), 'rgba(0,0,0,' + .82 * G.lightAmt + ')');
+    bg.addColorStop(1, 'rgba(0,0,0,0)');
+    m.fillStyle = bg;
+    m.beginPath(); m.moveTo(-LW * .1, LH); m.lineTo(LW / 2 - 4.5 * F / VIS, yFar - 6); m.lineTo(LW / 2 + 4.5 * F / VIS, yFar - 6); m.lineTo(LW * 1.1, LH); m.closePath(); m.fill();
+  }
+  c.setTransform(1, 0, 0, 1, ox * U, oy * U);
+  c.drawImage(mask, 0, 0);
+  c.setTransform(U, 0, 0, U, ox * U, oy * U);
+
+  // 會反光的東西:護欄反光片、警示牌、動物的眼睛
+  if (G.lightAmt > .3){
+    const reach = VIS * 1.7;
+    for (const it of items){
+      if (it.z > reach) continue;
+      const al = G.lightAmt * (it.z < VIS ? 1 : 1 - (it.z - VIS) / (reach - VIS));
+      if (it.kind === 'post'){ const s = Math.max(1, .12 * F / it.z); c.globalAlpha = al; c.fillStyle = '#ffb347'; c.fillRect(sx(it.x, it.z) - s / 2, sy(it.z) - .7 * F / it.z, s, s); }
+      if (it.kind === 'sign'){ const s = .9 * F / it.z, pole = 2 * F / it.z; c.globalAlpha = al * .9; c.save(); c.translate(sx(it.x, it.z), sy(it.z) - pole - s * .5); c.rotate(Math.PI / 4); c.fillStyle = '#f6c21c'; c.fillRect(-s * .42, -s * .42, s * .84, s * .84); c.restore(); }
+      if (it.kind === 'animal'){
+        const a = it.a, s = SP[a.type], b = a._box; if (!s.eyes || !s.shine || !b || a.curled) continue;
+        for (const e of s.eyes){
+          const ex = b.flip ? b.x0 + b.w - e[0] * b.scale : b.x0 + e[0] * b.scale, ey = b.y0 + e[1] * b.scale;
+          const d = Math.max(.5, b.scale * 1.5);
+          c.globalAlpha = al * .35; c.fillStyle = s.shine; c.beginPath(); c.arc(ex, ey, d * 2.2, 0, 7); c.fill();
+          c.globalAlpha = al; c.beginPath(); c.arc(ex, ey, d, 0, 7); c.fill();
+        }
+      }
+    }
+    c.globalAlpha = 1;
+  }
+  // 家的窗戶燈光
+  if (hz > .8 && hz < 110){ const s = 6 / IMG.home.width * F / hz, hx = sx(ROAD + 5, hz) - IMG.home.width * s / 2, hy = sy(hz) - IMG.home.height * s;
+    c.fillStyle = '#ffd873'; c.fillRect(hx + 5 * s, hy + 8 * s, 4 * s, 4 * s);
+    c.globalAlpha = .25; c.fillRect(hx + 2 * s, hy + 5 * s, 10 * s, 10 * s); c.globalAlpha = 1; }
+
+  // 車頭
+  c.setTransform(U, 0, 0, U, 0, 0);
+  c.fillStyle = '#0c0e16';
+  c.beginPath(); c.moveTo(LW * .3, LH); c.lineTo(LW * .36, LH - 13); c.lineTo(LW * .64, LH - 13); c.lineTo(LW * .7, LH); c.fill();
+  c.fillStyle = '#1b1f30'; c.fillRect(LW * .14, LH - 16, LW * .72, 3);
+  c.fillStyle = '#2b3044'; c.fillRect(LW * .12, LH - 17, 10, 5); c.fillRect(LW * .88 - 10, LH - 17, 10, 5);
+  c.fillStyle = G.lightAmt > .5 ? '#fff2c2' : '#3b4058'; c.fillRect(LW / 2 - 6, LH - 9, 12, 4);
+  // 車速表
+  c.fillStyle = 'rgba(11,16,32,.9)'; c.fillRect(LW / 2 - 16, LH - 13, 32, 3);
+  c.fillStyle = G.kmh >= DOOM_KMH ? '#ff6b5c' : '#f6c21c'; c.fillRect(LW / 2 - 16, LH - 13, 32 * (G.kmh / MAX), 3);
+
+  // 後照鏡與靈魂
+  const mw = 64, mh = 18, mx = LW / 2 - mw / 2, my = 4;
+  c.fillStyle = '#1b1f30'; c.fillRect(mx - 2, my - 2, mw + 4, mh + 4);
+  const mg = c.createLinearGradient(0, my, 0, my + mh); mg.addColorStop(0, '#0a1024'); mg.addColorStop(1, '#1e2438');
+  c.fillStyle = mg; c.fillRect(mx, my, mw, mh);
+  c.fillStyle = '#2e3346'; c.beginPath(); c.moveTo(mx + mw / 2 - 4, my + mh); c.lineTo(mx + mw / 2 + 4, my + mh); c.lineTo(mx + mw / 2 + 14, my + 8); c.lineTo(mx + mw / 2 - 14, my + 8); c.fill();
+  G.ghosts.slice(-6).forEach((g, i, arr) => {
+    const im = GHOST[SP[g.type].spr], iw = BW(im), ih = BH(im), s = 9 / Math.max(iw, ih);
+    c.globalAlpha = .55 + .2 * Math.sin(g.t * 3 + i);
+    c.drawImage(im, mx + 4 + (i + .5) * (mw - 8) / arr.length - iw * s / 2, my + mh - 5 - ih * s + Math.sin(g.t * 2 + i) * 1.5, iw * s, ih * s);
+  });
+  c.globalAlpha = 1;
+  G.ghosts.forEach((g, i) => {
+    const im = GHOST[SP[g.type].spr], iw = BW(im), ih = BH(im), s = 26 / Math.max(iw, ih * 1.6);
+    const row = Math.floor(i / 2), side = i % 2;
+    const enter = Math.min(1, g.t / .8);
+    const gx = side ? LW - 8 - iw * s - Math.sin(g.t * 1.3 + i) * 3 : 8 + Math.sin(g.t * 1.3 + i) * 3;
+    const gy = HY - 20 + row * (ih * s + 8) + Math.sin(g.t * 2 + i) * 3;
+    c.globalAlpha = enter * (.35 + .15 * Math.sin(g.t * 2.4 + i));
+    c.save();
+    if (side){ c.translate(gx + iw * s, 0); c.scale(-1, 1); c.drawImage(im, 0, gy, iw * s, ih * s); }
+    else c.drawImage(im, gx, gy, iw * s, ih * s);
+    c.restore();
+  });
+  c.globalAlpha = 1;
+  if (G.flash > 0){ c.fillStyle = 'rgba(255,60,50,' + G.flash * .9 + ')'; c.fillRect(0, 0, LW, LH); }
+  if (G.kmh >= DOOM_KMH && G.state === 'play'){
+    const v = c.createRadialGradient(LW / 2, LH * .6, LH * .3, LW / 2, LH * .6, LH * .9);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(120,10,10,.35)'); c.fillStyle = v; c.fillRect(0, 0, LW, LH);
+  }
+}
+
+const hud = {};
+function syncHud(){
+  const set = (k, v, el) => { if (hud[k] !== v){ hud[k] = v; $(el).textContent = v; } };
+  set('d', Math.max(0, Math.ceil(GOAL_M - G.pos)), 'hDist');
+  set('k', G.kills.length, 'hKill'); set('p', G.passed, 'hPass');
+  set('s', Math.round(G.kmh), 'hSpeed');
+  $('hSpeedBox').classList.toggle('fast', G.kmh >= DOOM_KMH);
+}
+
+let last = 0, raf = 0;
+function frame(now){
+  const dt = Math.min(.034, (now - last) / 1000 || 0); last = now;
+  if (G.state === 'play' || G.state === 'home'){ if (!document.hidden){ update(dt); drawScene(); syncHud(); } raf = requestAnimationFrame(frame); }
+}
+function startGame(){
+  show('s-game', 'game'); fit(); resetGame(); for (const k in hud) delete hud[k];
+  last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+}
+$('btnRide').addEventListener('click', startGame);
+
+function endGame(){
+  G.state = 'off'; cancelAnimationFrame(raf);
+  const byType = {};
+  for (const k of G.kills) byType[k.type] = (byType[k.type] || 0) + 1;
+  RUN.game = { kills: G.kills.length, killsBySpecies: byType, speedKills: G.kills.filter(k => k.doom).length, passed: G.passed,
+    maxKmh: Math.round(G.maxKmh), litPct: G.t ? Math.round(G.litTime / G.t * 100) : 0, timeSec: Math.round(G.t), killList: G.kills };
+  persist(); showSummary();
+}
+
+/* 操作 */
+function setGas(on){ G.gas = on && G.state === 'play'; $('cGas').classList.toggle('down', G.gas); }
+function setBrake(on){ G.brake = on && G.state === 'play'; $('cBrake').classList.toggle('down', G.brake); }
+function hold(el, down, up){
+  el.addEventListener('pointerdown', e => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) {} el.classList.add('down'); down(); });
+  const end = () => { el.classList.remove('down'); up && up(); };
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t => el.addEventListener(t, end));
+  el.addEventListener('contextmenu', e => e.preventDefault());
+  el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat){ e.preventDefault(); down(); up && setTimeout(up, 300); } });
+}
+hold($('cLeft'), () => changeLane(-1));
+hold($('cRight'), () => changeLane(1));
+hold($('cBrake'), () => setBrake(true), () => setBrake(false));
+hold($('cGas'), () => setGas(true), () => setGas(false));
+hold($('cLight'), () => { if (G.state === 'play') setLight(!G.light); });
+let sw = null;
+cv.addEventListener('pointerdown', e => { sw = { x: e.clientX, y: e.clientY }; });
+cv.addEventListener('pointerup', e => { if (!sw) return; const dx = e.clientX - sw.x; if (Math.abs(dx) > 30) changeLane(dx > 0 ? 1 : -1); sw = null; });
+const held = new Set();
+addEventListener('keydown', e => {
+  if (G.state !== 'play') return;
+  const k = e.key;
+  if (k === 'ArrowLeft' || k === 'a' || k === 'A'){ e.preventDefault(); if (!e.repeat) changeLane(-1); }
+  else if (k === 'ArrowRight' || k === 'd' || k === 'D'){ e.preventDefault(); if (!e.repeat) changeLane(1); }
+  else if (k === 'ArrowUp' || k === 'w' || k === 'W'){ e.preventDefault(); held.add('g'); setGas(true); }
+  else if (k === 'ArrowDown' || k === 's' || k === 'S'){ e.preventDefault(); held.add('b'); setBrake(true); }
+  else if ((k === 'l' || k === 'L') && !e.repeat) setLight(!G.light);
+});
+addEventListener('keyup', e => {
+  const k = e.key;
+  if (k === 'ArrowUp' || k === 'w' || k === 'W'){ held.delete('g'); setGas(false); }
+  if (k === 'ArrowDown' || k === 's' || k === 'S'){ held.delete('b'); setBrake(false); }
+});
+addEventListener('blur', () => { setGas(false); setBrake(false); });
+
+/* ════════════════════════════════════════════════════════
+   結算:被撞死的動物與照片
+   ════════════════════════════════════════════════════════ */
+function placeholder(type, dead, clear){
+  const c = document.createElement('canvas'), W = 160, H = 120; c.width = W * 2; c.height = H * 2;
+  const x = c.getContext('2d'); x.scale(2, 2);
+  if (dead){
+    x.fillStyle = '#34373f'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 260; i++){ x.fillStyle = rnd(i) > .5 ? '#2c2f37' : '#40434c'; x.fillRect(rnd(i * 2) * W, rnd(i * 3) * H, 2, 2); }
+    x.fillStyle = '#d9b83a'; x.fillRect(0, H * .78, W, 5);
+    const im = IMG[SP[type].spr], s = Math.min(100 / BW(im), 50 / BH(im));
+    x.save(); x.translate(W / 2, H * .48); x.rotate(.35); x.globalAlpha = .9;
+    x.drawImage(im, -BW(im) * s / 2, -BH(im) * s / 2, BW(im) * s, BH(im) * s * .7); x.restore();
+    x.fillStyle = 'rgba(90,20,20,.55)'; x.beginPath(); x.ellipse(W / 2 + 8, H * .55, 30, 9, .2, 0, 7); x.fill();
+  } else {
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1d3a2a'); g.addColorStop(1, '#0f2318');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const im = IMG[SP[type].spr], s = Math.min(110 / BW(im), 60 / BH(im));
+    x.drawImage(im, W / 2 - BW(im) * s / 2, H * .6 - BH(im) * s, BW(im) * s, BH(im) * s);
+  }
+  x.fillStyle = 'rgba(11,16,32,.75)'; x.fillRect(0, 0, 48, 18); x.fillStyle = '#eeeadb'; x.font = '700 11px sans-serif'; x.fillText('示意圖', 6, 13);
+  return dead && !clear ? mosaic(c, 20) : c;
+}
+function mosaic(src, block){
+  const w = Math.ceil(src.width / block), h = Math.ceil(src.height / block);
+  const t = document.createElement('canvas'); t.width = w; t.height = h; t.getContext('2d').drawImage(src, 0, 0, w, h);
+  const o = document.createElement('canvas'); o.width = src.width; o.height = src.height;
+  const x = o.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(t, 0, 0, src.width, src.height); return o;
+}
+function photoFigure(type, dead){
+  const fig = document.createElement('figure'); fig.className = 'pic';
+  const p = PHOTOS[type] || {}, url = dead ? p.dead : p.alive;
+  const cap = document.createElement('figcaption');
+  cap.textContent = (dead ? '路殺照片' : '牠活著的樣子') + (url ? (p.credit ? '|' + p.credit : '') : '|正式照片待補');
+  let showClear = !dead;
+  const holder = document.createElement('div');
+  function draw(){
+    holder.innerHTML = '';
+    if (url){
+      const img = new Image(); img.alt = SP[type].name + (dead ? '路殺照片' : '照片');
+      img.onload = () => {
+        if (dead && !showClear){ const c = document.createElement('canvas'); c.width = 320; c.height = 240;
+          const x = c.getContext('2d'); const r = Math.max(320 / img.naturalWidth, 240 / img.naturalHeight);
+          x.drawImage(img, (320 - img.naturalWidth * r) / 2, (240 - img.naturalHeight * r) / 2, img.naturalWidth * r, img.naturalHeight * r);
+          holder.innerHTML = ''; holder.appendChild(mosaic(c, 20)); }
+      };
+      img.src = url; if (!dead || showClear) holder.appendChild(img);
+    } else holder.appendChild(placeholder(type, dead, showClear));
+  }
+  draw(); fig.append(holder, cap);
+  if (dead){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-ghost'; b.textContent = '點開看清楚';
+    b.addEventListener('click', () => { showClear = !showClear; b.textContent = showClear ? '加回馬賽克' : '點開看清楚'; draw(); });
+    fig.appendChild(b);
+  }
+  return fig;
+}
+function showSummary(){
+  const g = RUN.game;
+  $('sumTitle').textContent = g.kills ? '你在回家的路上撞死了 ' + g.kills + ' 隻動物' : '你一隻動物都沒有撞到';
+  $('sumFacts').innerHTML = '<div><dt>路殺</dt><dd class="' + (g.kills ? 'red' : '') + '">' + g.kills + '<small>隻</small></dd></div>' +
+    '<div><dt>平安讓過</dt><dd>' + g.passed + '<small>隻</small></dd></div>' +
+    '<div><dt>最高時速</dt><dd class="' + (g.maxKmh >= DOOM_KMH ? 'red' : '') + '">' + g.maxKmh + '<small>km/h</small></dd></div>';
+  let v;
+  if (!g.kills) v = '你花了 ' + g.timeSec + ' 秒回到家,車燈開了 ' + g.litPct + '% 的時間。慢一點、看得遠一點,牠們就有機會過完馬路。';
+  else if (g.speedKills) v = '其中 ' + g.speedKills + ' 隻,是在你時速超過 ' + DOOM_KMH + ' 公里時撞上的。騎太快,動物出現在眼前時已經來不及反應。';
+  else if (g.litPct < 50) v = '你只有 ' + g.litPct + '% 的時間開著車燈。在沒有路燈的山路上,不開燈幾乎看不到前方的動物。';
+  else v = '你開了燈,也沒有騎快,還是撞上了。這說明只靠駕駛人小心不夠,道路本身也需要動物通道和防護網。';
+  $('sumVerdict').textContent = v;
+  const box = $('sumVictims'); box.innerHTML = '';
+  if (g.kills){
+    const h = document.createElement('h2'); h.textContent = '被你撞死的動物'; box.appendChild(h);
+    const n = document.createElement('p'); n.className = 'note'; n.textContent = '路殺照片預設加上馬賽克,想看清楚可以點開。'; box.appendChild(n);
+    const wrap = document.createElement('div'); wrap.className = 'victims';
+    for (const type in g.killsBySpecies){
+      const s = SP[type], art = document.createElement('article'); art.className = 'victim';
+      art.innerHTML = '<h3><span>' + esc(s.name) + ' × ' + g.killsBySpecies[type] + '</span><small>' + esc(s.tag) + '</small></h3>';
+      const pics = document.createElement('div'); pics.className = 'pics';
+      pics.append(photoFigure(type, false), photoFigure(type, true));
+      art.appendChild(pics); wrap.appendChild(art);
+    }
+    box.appendChild(wrap);
+  }
+  show('s-summary', 'summary');
+}
+$('btnToLesson').addEventListener('click', () => { persist(); showLesson(); });
+
+/* ════════════════════════════════════════════════════════
+   解說
+   ════════════════════════════════════════════════════════ */
+const stopDist = kmh => { const v = kmh / 3.6; return v + v * v / (2 * .7 * 9.81); };
+function stopRow(kmh, you){
+  const d = stopDist(kmh), w = Math.min(100, d / 70 * 100), cut = d > 30 ? 30 / d * 100 : 100;
+  return '<div class="r' + (you ? ' you' : '') + '"><div class="b" style="width:' + w.toFixed(1) + '%;--cut:' + cut.toFixed(1) + '%"><span>' + (you ? '你最快 ' : '') + '時速 ' + kmh + '|約 ' + Math.round(d) + ' 公尺</span></div></div>';
+}
+function showLesson(){
+  const g = RUN.game, met = new Set(Object.keys(g.killsBySpecies));
+  let h = '<div class="step">解說</div><h1>為什麼會撞上</h1>';
+  h += '<h2>看得到,停得下來嗎</h2><p>機車近光燈大約只能照亮前方 30 公尺。從看見動物、按下煞車,到車子完全停住,需要一段距離。車速變兩倍,煞車距離大約變成四倍。</p>';
+  h += '<div class="stop"><div class="beam"><span>近光燈約 30 公尺</span></div>' + stopRow(40) + stopRow(60) + stopRow(80) + ([40,60,80].includes(g.maxKmh) ? '' : stopRow(g.maxKmh, true)) + '</div>';
+  h += '<p class="note">紅色部分超出車燈照得到的範圍:看見牠的時候,已經停不下來了。以反應時間 1 秒、乾燥路面估算。</p>';
+  h += '<p>在遊戲裡,時速超過 ' + DOOM_KMH + ' 公里就一定會撞上下一隻動物,因為牠出現時,你已經沒有時間反應。' + (g.speedKills ? '你這次有 ' + g.speedKills + ' 隻是這樣撞上的。' : '') + '</p>';
+  h += '<h2>今晚路上的動物</h2><p class="note">紅框是你撞到的。點開看牠是誰、為什麼在路上。</p><div class="dex" id="dex"></div>';
+  h += '<h2>路殺是什麼</h2><p>野生動物在道路上被車撞死,就叫路殺。道路把森林、溪流和海岸切開,動物要覓食、找伴侶、繁殖,就得過馬路。</p>';
+  h += '<p>夜晚特別危險:很多動物在夜間活動;蛇這類變溫動物會爬上還留著餘溫的柏油路;下雨的夜裡,蛙和蟾蜍會成群出來活動。研究人員估計,實際被撞死的動物遠比被記錄到的多。</p>';
+  h += '<p><b>哪一類動物最常被撞?</b>路殺社 2018 到 2020 年在固定路線做系統性調查,被撞死的動物有 59% 是兩棲類(蛙和蟾蜍),其次是爬蟲類 21%、鳥類 11%、哺乳類 8%。民眾隨手回報的紀錄則以爬蟲類最多,因為蛙類體型小、很快被輾碎,常常沒有人注意到。</p>';
+  h += '<h2>二次路殺:一隻引來下一隻</h2>';
+  h += '<p>動物被撞死後,屍體如果留在路面上,會吸引其他動物靠近取食或查看,結果牠們也被車撞死。這就叫<b>二次路殺</b>。</p>';
+  h += '<div class="chain" id="chain"></div>';
+  h += '<p><b>誰容易被二次路殺</b>:吃腐肉或吃小動物的動物最危險,例如烏鴉、黑鳶等鳥類,以及鼬獾、貓狗。夜行性的貓頭鷹也會被路面上的死蛙、死老鼠吸引,低飛下來時撞上車子。</p>';
+  h += '<p><b>為什麼要在意</b>:一隻常見的蟾蜍被撞死,可能讓一隻保育類的領角鴞跟著送命。路殺不只是一隻動物的死亡,還可能一連串地發生在同一個地點。</p>';
+  h += '<p><b>怎麼預防</b>:在確定安全的前提下,把路面上的屍體移到道路外,就能切斷這條連鎖。移動前記得先拍照記錄,殘缺不全的屍體,包括二次路殺的屍體,一樣值得上傳到路殺社。</p>';
+  if (g.kills) h += '<p class="note">你這趟留下了 ' + g.kills + ' 隻動物的屍體在路上。真實的山路上,每一隻都可能引來下一隻。</p>';
+  h += '<h2>遇到路殺的動物,可以怎麼做</h2>';
+  h += '<ol class="plain">';
+  h += '<li><b>先確定自己安全</b>:把車停到路肩,注意來車。車多、車速快的路段不要下車。</li>';
+  h += '<li><b>拍照記錄</b>:拍下動物全身,記下發現的地點和日期時間。手機照片通常會自動帶有定位和時間。屍體殘缺不全也一樣有記錄價值。</li>';
+  h += '<li><b>移到道路外</b>:戴手套,或用塑膠袋套住手、用樹枝或夾子,把屍體移到路邊草叢等車輛不會經過的地方。不要徒手碰觸,有些屍體可能帶有病原,毒蛇死後也可能反射性咬人。</li>';
+  h += '<li><b>洗手</b>:處理完用肥皂洗手。</li>';
+  h += '<li><b>上傳通報</b>:把照片和資訊上傳到臺灣動物路死觀察網,或臉書社團「路殺社」。</li></ol>';
+  h += '<h2>認識路殺社</h2><div class="club">';
+  h += '<p><b>臺灣動物路死觀察網</b>,大家都叫它「路殺社」。2011 年由特有生物研究保育中心的研究員林德恩發起,一開始只是在臉書上分享路上死掉的蛇,後來變成全台民眾一起參與的公民科學計畫。</p>';
+  h += '<dl><div><dt>參與人數</dt><dd>約 2 萬</dd></div><div><dt>資料貢獻者</dt><dd>6,300+</dd></div><div><dt>累積紀錄</dt><dd>約 20 萬筆</dd></div></dl>';
+  h += '<p><b>這些資料做了什麼</b></p><ul class="plain">';
+  h += '<li>找出全台的路殺熱點,讓公路單位知道哪裡該設警示牌、防護網和動物通道。</li>';
+  h += '<li>2013 年狂犬病疫情時,累積的鼬獾紀錄和檢體,幫助防疫單位掌握疫情分布。</li>';
+  h += '<li>揭露滅鼠藥會毒害貓頭鷹等動物,促使農政單位停辦全國性的滅鼠週。</li>';
+  h += '<li>成為評估野生動物生存威脅、編寫紅皮書名錄的參考資料。</li></ul>';
+  h += '<p style="margin-top:12px"><b>怎麼參與</b>:每個人都可以參與。依照上面的步驟拍照、記下地點和時間,再上傳到網站或臉書社團就可以了,不需要任何專業背景。</p>';
+  h += '<p style="margin-top:10px"><a href="https://roadkill.tw/" target="_blank" rel="noopener">前往臺灣動物路死觀察網</a></p></div>';
+  h += '<h2>你可以做的事</h2><ul class="plain"><li>夜間、山區、下雨天,開車燈、放慢速度。</li><li>看到黃色菱形的「當心動物」標誌,代表這一段常有動物出沒。</li><li>遇到動物不要急轉彎,平穩減速,讓牠先過。</li><li>不要從車上丟食物或垃圾,它們會把動物引到路邊。</li><li>支持動物通道、防護網這類讓動物安全過馬路的道路設計。</li></ul>';
+  h += '<button class="btn" id="btnToPost" type="button" style="margin-top:28px">繼續:後測</button>';
+  h += '<p class="src">資料參考:臺灣動物路死觀察網年報、農業部林業及自然保育署石虎保育相關資料、墾丁國家公園管理處護蟹資料,以及公視、商業周刊、鏡週刊、研之有物等報導。距離與數量為概略值,遊戲中的速度和距離經過簡化。照片目前為示意圖。</p>';
+  $('lessonBody').innerHTML = h;
+  const chain = $('chain');
+  [['toad', false, '一隻蟾蜍被車撞死,屍體留在路中央'], ['owl_a', false, '領角鴞發現了牠,低飛下來想吃'], ['owl_a', true, '下一台車經過,領角鴞也被撞死']].forEach(([spr, ghost, text], i) => {
+    const f = document.createElement('figure'); if (i) f.dataset.arrow = '';
+    const box = document.createElement('div'); box.className = 'chain-pic' + (i === 0 ? ' dead' : '');
+    box.appendChild(spriteCanvas(spr, spr === 'toad' ? 2.4 : 1.8, ghost));
+    const cap = document.createElement('figcaption'); cap.textContent = text;
+    f.append(box, cap); chain.appendChild(f);
+  });
+  const dex = $('dex');
+  SP_KEYS.forEach(k => {
+    const s = SP[k], d = document.createElement('details'); if (met.has(k)) d.className = 'killed';
+    const sum = document.createElement('summary'); sum.appendChild(spriteCanvas(s.spr));
+    const t = document.createElement('span'); t.innerHTML = esc(s.name) + '<span class="tag">' + esc(s.tag) + '</span>'; sum.appendChild(t);
+    d.appendChild(sum);
+    const p1 = document.createElement('p'); p1.textContent = s.who; const p2 = document.createElement('p'); p2.textContent = s.why;
+    d.append(p1, p2); dex.appendChild(d);
+  });
+  $('btnToPost').addEventListener('click', () => { persist(); startQuiz('post'); });
+  show('s-lesson', 'lesson');
+}
+
+/* ════════════════════════════════════════════════════════
+   成績
+   ════════════════════════════════════════════════════════ */
+function showResult(){
+  const a = RUN.pre, b = RUN.post, d = b.mc - a.mc;
+  $('resLead').textContent = d > 0 ? '後測比前測多答對 ' + d + ' 題。' : d === 0 ? '前後測答對的題數一樣。' : '後測比前測少答對 ' + (-d) + ' 題,可以看看下面的檢討。';
+  $('resCompare').innerHTML =
+    '<div><dt>選擇題答對(前測)</dt><dd>' + a.mc + '<small> / ' + a.mcN + '</small></dd></div>' +
+    '<div><dt>選擇題答對(後測)</dt><dd>' + b.mc + '<small> / ' + b.mcN + '</small></dd></div>' +
+    '<div><dt>量表平均(前測)</dt><dd>' + a.likert.toFixed(2) + '<small> / 5</small></dd></div>' +
+    '<div><dt>量表平均(後測)</dt><dd>' + b.likert.toFixed(2) + '<small> / 5</small></dd></div>';
+  const box = $('resReview'); box.innerHTML = '';
+  ITEMS.forEach((it, i) => {
+    if (it.type !== 'mc') return;
+    const v = it.post, my = b.answers[i], ok = my === v.a;
+    const art = document.createElement('article');
+    art.innerHTML = '<div class="g">' + GOALS[it.goal] + '</div><p><b>' + esc(v.q) + '</b></p>' +
+      '<p class="' + (ok ? 'ok' : 'no') + '">你的答案:' + esc(v.o[my]) + (ok ? '(答對)' : '') + '</p>' +
+      (ok ? '' : '<p>正確答案:' + esc(v.o[v.a]) + '</p>');
+    box.appendChild(art);
+  });
+  $('resGoals').innerHTML = goalTable([a], [b]);
+  show('s-result', 'result');
+}
+function goalTable(pres, posts){
+  const cell = (list, g, kind) => { const v = list.map(r => r.byGoal && r.byGoal[g]).filter(x => x && x[kind + 'N']);
+    if (!v.length) return '—';
+    const m = avg(v.map(x => x[kind] / x[kind + 'N']));
+    return kind === 'mc' ? Math.round(m * 100) + '%' : m.toFixed(2); };
+  let h = '<div class="tablewrap"><table><thead><tr><th>目的</th><th>題型</th><th class="num">前測</th><th class="num">後測</th></tr></thead><tbody>';
+  for (const g in GOALS){
+    const kinds = []; if (ITEMS.some(it => it.goal === g && it.type === 'mc')) kinds.push(['mc','選擇題答對率']);
+    if (ITEMS.some(it => it.goal === g && it.type === 'likert')) kinds.push(['lk','量表平均']);
+    kinds.forEach(([k, label]) => { h += '<tr><td>' + GOALS[g] + '</td><td>' + label + '</td><td class="num">' + cell(pres, g, k) + '</td><td class="num">' + cell(posts, g, k) + '</td></tr>'; });
+  }
+  return h + '</tbody></table></div>';
+}
+$('btnAgain').addEventListener('click', () => { RUN = null; inNick.value = ''; checkStart(); show('s-start'); });
+
+/* ════════════════════════════════════════════════════════
+   後台
+   ════════════════════════════════════════════════════════ */
+let AD = [];
+function openAdmin(){ show('s-admin'); let k = ''; try { k = sessionStorage.getItem('yelu.key') || ''; } catch (e) {} $('adKey').value = k;
+  if (k) loadAdmin(); else $('adBody').innerHTML = '<p class="empty">輸入後台密碼後按「讀取資料」。</p>'; }
+function route(){ if (location.hash === '#admin') openAdmin(); }
+addEventListener('hashchange', route);
+$('adKeyForm').addEventListener('submit', e => { e.preventDefault(); try { sessionStorage.setItem('yelu.key', $('adKey').value.trim()); } catch (_) {} loadAdmin(); });
+$('btnAdminBack').addEventListener('click', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); show('s-start'); });
+$('btnAdRefresh').addEventListener('click', loadAdmin);
+$('adFilter').addEventListener('input', renderAdmin);
+async function loadAdmin(){
+  const body = $('adBody');
+  if (!API_OK){ body.innerHTML = '<p class="empty">還沒有設定儲存網址。請先依照設定說明,把 Apps Script 網址貼進 index.html。</p>'; return; }
+  const key = $('adKey').value.trim();
+  if (!key){ body.innerHTML = '<p class="empty">輸入後台密碼後按「讀取資料」。</p>'; return; }
+  body.innerHTML = '<p class="empty">讀取中…</p>';
+  try {
+    const res = await fetch(API_URL + '?action=list&key=' + encodeURIComponent(key));
+    const j = await res.json();
+    if (!j.ok){ body.innerHTML = '<p class="empty">' + (j.error === 'key' ? '密碼不正確。' : '讀取失敗,請按「重新整理」再試一次。') + '</p>'; return; }
+    AD = (j.runs || []).filter(r => r && r.id).map(r => Object.assign({ uid: r.uid || r.id }, r));
+    renderAdmin();
+  } catch (e){ body.innerHTML = '<p class="empty">讀取失敗,請確認網路後按「重新整理」。</p>'; }
+}
+const avg = a => a.length ? a.reduce((p, q) => p + q, 0) / a.length : null;
+const f1 = v => v == null ? '—' : (Math.round(v * 10) / 10).toString();
+const f2 = v => v == null ? '—' : v.toFixed(2);
+const short = t => t.length > 22 ? t.slice(0, 22) + '…' : t;
+function filtered(){
+  const q = $('adFilter').value.trim();
+  return AD.filter(r => !q || (r.group || '').includes(q));
+}
+function latestDone(rows){
+  const m = new Map();
+  rows.filter(r => r.done).forEach(r => { const p = m.get(r.uid); if (!p || r.startedAt > p.startedAt) m.set(r.uid, r); });
+  return [...m.values()];
+}
+function renderAdmin(){
+  const body = $('adBody'), all = filtered(), rows = all.filter(r => r.qv === QV), done = latestDone(rows), old = all.length - rows.length;
+  if (!rows.length){ body.innerHTML = '<p class="empty">還沒有人作答。把網址分享出去,大家完成後的紀錄會出現在這裡。</p>'; return; }
+  let h = old ? '<p class="note">另有 ' + old + ' 筆是舊版題目的作答,沒有列入統計。</p>' : '';
+  const preMc = avg(done.map(r => r.pre.mc)), postMc = avg(done.map(r => r.post.mc));
+  h += '<dl class="kpis">' +
+    '<div><dt>開始作答</dt><dd>' + new Set(rows.map(r => r.uid + r.id)).size + '</dd></div>' +
+    '<div><dt>完成全部</dt><dd>' + done.length + '</dd></div>' +
+    '<div><dt>選擇題 前→後</dt><dd>' + f1(preMc) + ' → ' + f1(postMc) + '</dd></div>' +
+    '<div><dt>量表 前→後</dt><dd>' + f2(avg(done.map(r => r.pre.likert))) + ' → ' + f2(avg(done.map(r => r.post.likert))) + '</dd></div>' +
+    '<div><dt>平均路殺</dt><dd>' + f1(avg(done.map(r => r.game.kills))) + ' 隻</dd></div>' +
+    '<div><dt>結算頁平均停留</dt><dd>' + f1(avg(done.map(r => (r.dwell || {}).summary || 0))) + ' 秒</dd></div>' +
+    '<div><dt>解說頁平均停留</dt><dd>' + f1(avg(done.map(r => (r.dwell || {}).lesson || 0))) + ' 秒</dd></div></dl>';
+  h += '<h2>排名</h2><p class="note">撞死的動物越少越前面;同分時,後測進步越多越前面。</p>';
+  const rank = done.slice().sort((a, b) => a.game.kills - b.game.kills || b.improve - a.improve);
+  if (rank.length){
+    h += '<div class="tablewrap"><table><thead><tr><th class="num">名次</th><th>暱稱</th><th>班級/場次</th><th class="num">路殺</th><th class="num">超速撞上</th><th class="num">最高時速</th><th class="num">開燈 %</th><th class="num">前測</th><th class="num">後測</th><th class="num">進步</th><th class="num">結算頁(秒)</th><th class="num">解說頁(秒)</th></tr></thead><tbody>';
+    let place = 0, prevKey = null;
+    rank.forEach((r, i) => { const key = r.game.kills + '|' + r.improve; if (key !== prevKey){ place = i + 1; prevKey = key; }
+      const dw = r.dwell || {};
+      h += '<tr><td class="num">' + place + '</td><td>' + esc(r.nick) + '</td><td>' + esc(r.group || '') + '</td><td class="num">' + r.game.kills + '</td><td class="num">' + (r.game.speedKills || 0) + '</td><td class="num">' + r.game.maxKmh + '</td><td class="num">' + r.game.litPct + '</td><td class="num">' + r.pre.mc + '</td><td class="num">' + r.post.mc + '</td><td class="num">' + (r.improve > 0 ? '+' : '') + r.improve + '</td><td class="num">' + f1(dw.summary) + '</td><td class="num">' + f1(dw.lesson) + '</td></tr>'; });
+    h += '</tbody></table></div>';
+  } else h += '<p class="empty">還沒有人完成全部流程。</p>';
+  if (done.length){
+    h += '<h2>五大目的</h2><p class="note">量表分數越高越好,反向題已經轉換。</p>' + goalTable(done.map(r => r.pre), done.map(r => r.post));
+    h += '<h2>各題結果</h2><div class="tablewrap"><table><thead><tr><th>題號</th><th>目的</th><th>題型</th><th>後測題目</th><th class="num">前測</th><th class="num">後測</th></tr></thead><tbody>';
+    ITEMS.forEach((it, i) => {
+      let a, b;
+      if (it.type === 'mc'){ a = avg(done.map(r => r.pre.answers[i] === it.pre.a ? 1 : 0)) * 100; b = avg(done.map(r => r.post.answers[i] === it.post.a ? 1 : 0)) * 100;
+        h += '<tr><td>' + (i + 1) + '</td><td>' + GOALS[it.goal] + '</td><td>選擇(答對率)</td><td>' + esc(short(it.post.q)) + '</td><td class="num">' + Math.round(a) + '%</td><td class="num">' + Math.round(b) + '%</td></tr>'; }
+      else { a = avg(done.map(r => lkVal(it, 'pre', r.pre.answers[i]))); b = avg(done.map(r => lkVal(it, 'post', r.post.answers[i])));
+        h += '<tr><td>' + (i + 1) + '</td><td>' + GOALS[it.goal] + '</td><td>量表(平均)' + (it.rev ? '・後測反向' : '') + '</td><td>' + esc(short(it.post)) + '</td><td class="num">' + f2(a) + '</td><td class="num">' + f2(b) + '</td></tr>'; }
+    });
+    h += '</tbody></table></div>';
+    h += '<h2>依背景比較</h2>';
+    for (const [key, label] of [['age','年齡'],['license','駕照'],['bio','生物背景']]){
+      const groups = {};
+      done.forEach(r => { const v = r.bg ? r.bg[key] : null; (Array.isArray(v) ? v : [v]).forEach(x => { if (x) (groups[x] = groups[x] || []).push(r); }); });
+      h += '<div class="tablewrap"><table><thead><tr><th>' + label + '</th><th class="num">人數</th><th class="num">平均路殺</th><th class="num">選擇題 前</th><th class="num">選擇題 後</th><th class="num">量表 前</th><th class="num">量表 後</th></tr></thead><tbody>';
+      BG[key].opts.forEach(o => { const g = groups[o]; if (!g) return;
+        h += '<tr><td>' + esc(o) + '</td><td class="num">' + g.length + '</td><td class="num">' + f1(avg(g.map(r => r.game.kills))) + '</td><td class="num">' + f1(avg(g.map(r => r.pre.mc))) + '</td><td class="num">' + f1(avg(g.map(r => r.post.mc))) + '</td><td class="num">' + f2(avg(g.map(r => r.pre.likert))) + '</td><td class="num">' + f2(avg(g.map(r => r.post.likert))) + '</td></tr>'; });
+      h += '</tbody></table></div>';
+    }
+    const kill = {}; done.forEach(r => { for (const k in r.game.killsBySpecies || {}) kill[k] = (kill[k] || 0) + r.game.killsBySpecies[k]; });
+    const kl = Object.entries(kill).sort((a, b) => b[1] - a[1]);
+    if (kl.length){ h += '<h2>最常被撞的動物</h2><div class="tablewrap"><table><thead><tr><th>物種</th><th class="num">次數</th></tr></thead><tbody>' + kl.map(([k, n]) => '<tr><td>' + esc(SP[k] ? SP[k].name : k) + '</td><td class="num">' + n + '</td></tr>').join('') + '</tbody></table></div>'; }
+  }
+  body.innerHTML = h;
+}
+function flatRow(r){
+  const g = r.game || {}, dw = r.dwell || {}, bg = r.bg || {}, o = {};
+  const ans = (it, p, i) => !p || !p.answers || p.answers[i] == null ? '' : it.type === 'mc' ? 'ABCD'[p.answers[i]] : p.answers[i];
+  Object.assign(o, { '暱稱': r.nick, '班級場次': r.group, '開始時間': new Date(r.startedAt).toLocaleString('zh-TW', { hour12:false }), '完成': r.done ? '是' : '否', '題目版本': r.qv,
+    '年齡': bg.age || '', '駕照': (bg.license || []).join('、'), '生物背景': (bg.bio || []).join('、'),
+    '路殺': g.kills, '超速撞上': g.speedKills, '讓過': g.passed, '最高時速': g.maxKmh, '開燈%': g.litPct, '騎乘秒數': g.timeSec,
+    '被撞物種': Object.entries(g.killsBySpecies || {}).map(([k, n]) => (SP[k] ? SP[k].name : k) + n).join('、'),
+    '前測選擇題': r.pre ? r.pre.mc : '', '後測選擇題': r.post ? r.post.mc : '', '進步': r.improve == null ? '' : r.improve,
+    '前測量表平均': r.pre ? r.pre.likert : '', '後測量表平均': r.post ? r.post.likert : '' });
+  ITEMS.forEach((it, i) => { o['前測Q' + (i + 1) + (it.rev && it.rev.pre ? '(反向)' : '')] = ans(it, r.pre, i); });
+  ITEMS.forEach((it, i) => { o['後測Q' + (i + 1) + (it.rev && it.rev.post ? '(反向)' : '')] = ans(it, r.post, i); });
+  [['bg','背景'],['pre','前測'],['howto','說明'],['game','遊戲'],['summary','結算'],['lesson','解說'],['post','後測'],['result','成績']].forEach(([k, n]) => { o['停留_' + n] = dw[k] == null ? '' : dw[k]; });
+  o['裝置'] = r.uid || '';
+  return o;
+}
+$('btnAdCsv').addEventListener('click', () => {
+  const rows = filtered().filter(r => r.qv === QV);
+  if (!rows.length) return;
+  const q = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const flat = rows.map(flatRow), head = Object.keys(flat[0]);
+  const data = '﻿' + [head.map(q).join(','), ...flat.map(o => head.map(h => q(o[h])).join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type:'text/csv;charset=utf-8' }));
+  a.download = '路殺教案紀錄.csv'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
+
+show('s-start');
+route();
+})();
+</script>
+</body>
+</html>
