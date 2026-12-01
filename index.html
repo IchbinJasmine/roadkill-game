@@ -144,6 +144,9 @@ legend{font-weight:900;font-size:1.05rem;margin-bottom:8px;padding:0}
 .dex summary canvas{height:24px;width:48px;object-fit:contain;flex:0 0 auto}
 .dex .tag{font-size:.72rem;color:var(--muted);display:block;font-weight:400}
 .dex p{font-size:.88rem;margin:8px 0 0}
+.dex-group{grid-column:1/-1;position:relative;margin-top:30px;background:var(--night-3);border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:12px}
+.dex-tab{position:absolute;bottom:100%;left:-1px;background:var(--night-3);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:4px 18px 3px;font-weight:700}
+.dex-group .dex-note{font-size:.88rem;margin:0 0 12px}
 .chain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:14px 0 16px;counter-reset:c}
 .chain figure{margin:0;position:relative;min-width:0;counter-increment:c}
 .chain figure[data-arrow]::before{content:"→";position:absolute;left:-15px;top:30px;color:var(--sign);font-weight:900}
@@ -191,6 +194,8 @@ td.num,th.num{text-align:right}
 
 <!-- ───── 開始 ───── -->
 <section class="scr" id="s-start">
+  <!-- 隱形按鈕：點開始頁左上角，直接預覽解說頁（不會儲存紀錄） -->
+  <button type="button" id="btnPeek" tabindex="-1" aria-hidden="true" style="position:fixed;top:0;left:0;width:56px;height:56px;opacity:0;border:0;padding:0;background:none;z-index:50;cursor:default"></button>
   <div class="page">
     <div class="diamond"><canvas id="startSign"></canvas></div>
     <h1>今晚誰過馬路</h1>
@@ -613,6 +618,10 @@ const SP = {
 };
 for (const k in SP){ const v = VEC[SP[k].spr]; if (v) SP[k].eyes = v.eyes.length ? v.eyes : null; }
 const SP_KEYS = Object.keys(SP);
+/* 解說頁「今晚路上的動物」的分組大框：title 是左上角標籤，note 是說明文字，keys 是框內的物種；分組排在最前面 */
+const DEX_GROUPS = [
+  { title:'蛇', note:'蛇是變溫動物，部分蛇類會利用傍晚仍保有白天餘溫的柏油路面調節體溫。', keys:['snake','habu','green'] },
+];
 const HERPS = ['toad','pangu','frog','snake','habu','green'];
 
 /* ════════════════════════════════════════════════════════
@@ -669,7 +678,7 @@ setSave(API_OK ? true : false, API_OK ? '作答紀錄會自動儲存。' : '尚�
 
 let saving = Promise.resolve();
 function persist(){
-  if (!API_OK || !RUN) return;
+  if (!API_OK || !RUN || RUN.preview) return;
   flushDwell();
   const snap = JSON.parse(JSON.stringify(Object.assign({}, RUN, { dwell: dwellSec(), dwellMs: undefined, stage: undefined })));
   snap.savedAt = Date.now(); snap.uid = UID;
@@ -1219,6 +1228,10 @@ function showSummary(){
   show('s-summary', 'summary');
 }
 $('btnToLesson').addEventListener('click', () => { persist(); showLesson(); });
+$('btnPeek').addEventListener('click', () => {
+  RUN = { preview:true, game:{ kills:0, killsBySpecies:{}, speedKills:0, passed:0, maxKmh:0, litPct:100, timeSec:0, killList:[] }, dwellMs:{} };
+  showLesson();
+});
 
 /* ════════════════════════════════════════════════════════
    解說
@@ -1276,15 +1289,28 @@ function showLesson(){
     f.append(box, cap); chain.appendChild(f);
   });
   const dex = $('dex');
-  SP_KEYS.forEach(k => {
+  const dexCard = (k, parent) => {
     const s = SP[k], d = document.createElement('details'); if (met.has(k)) d.className = 'killed';
     const sum = document.createElement('summary'); sum.appendChild(spriteCanvas(s.spr));
     const t = document.createElement('span'); t.innerHTML = esc(s.name) + '<span class="tag">' + esc(s.tag) + '</span>'; sum.appendChild(t);
     d.appendChild(sum);
     const p1 = document.createElement('p'); p1.textContent = s.who; const p2 = document.createElement('p'); p2.textContent = s.why;
-    d.append(p1, p2); dex.appendChild(d);
+    d.append(p1, p2); parent.appendChild(d);
+  };
+  const grouped = new Set();
+  DEX_GROUPS.forEach(gr => {
+    const box = document.createElement('div'); box.className = 'dex-group';
+    const tab = document.createElement('div'); tab.className = 'dex-tab'; tab.textContent = gr.title;
+    const note = document.createElement('p'); note.className = 'dex-note'; note.textContent = gr.note;
+    const inner = document.createElement('div'); inner.className = 'dex';
+    box.append(tab, note, inner); dex.appendChild(box);
+    gr.keys.forEach(k => { grouped.add(k); dexCard(k, inner); });
   });
-  $('btnToPost').addEventListener('click', () => { persist(); startQuiz('post'); });
+  SP_KEYS.filter(k => !grouped.has(k)).forEach(k => dexCard(k, dex));
+  $('btnToPost').addEventListener('click', () => {
+    if (RUN.preview){ RUN = null; show('s-start'); return; }
+    persist(); startQuiz('post');
+  });
   show('s-lesson', 'lesson');
 }
 
