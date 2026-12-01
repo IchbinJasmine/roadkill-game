@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="路殺環境教育:前測、夜騎遊戲、解說與後測">
+<meta name="description" content="路殺環境教育：前測、夜騎遊戲、解說與後測">
 <title>今晚誰過馬路</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 [hidden]{display:none!important}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 img{max-width:100%}
-/* 版面:整個流程都在「夜晚的山路」裡,一個畫面一件事;黃色菱形警示牌是唯一的強調色 */
+/* 版面：整個流程都在「夜晚的山路」裡，一個畫面一件事；黃色菱形警示牌是唯一的強調色 */
 :root{
   --night:#0b1020; --night-2:#141b33; --night-3:#1d2645; --line:#2c3558;
   --paint:#eeeadb; --muted:#a3a8bd; --sign:#f6c21c; --sign-ink:#15161c;
@@ -194,14 +194,14 @@ td.num,th.num{text-align:right}
   <div class="page">
     <div class="diamond"><canvas id="startSign"></canvas></div>
     <h1>今晚誰過馬路</h1>
-    <p class="lead">一段關於路殺的夜騎。全程約 20 分鐘:先回答幾個問題,騎一段山路回家,看完解說後再回答一次。</p>
+    <p class="lead">一段關於路殺的夜騎。全程約 20 分鐘：先回答幾個問題，騎一段山路回家，看完解說後再回答一次。</p>
     <form id="startForm" novalidate>
-      <label class="field"><span>暱稱或座號</span><input type="text" id="inNick" maxlength="20" autocomplete="off" required placeholder="例如:12 號、小花"></label>
-      <label class="field"><span>班級或場次代碼(沒有可以不填)</span><input type="text" id="inGroup" maxlength="20" autocomplete="off" placeholder="例如:801、11/20 上午場"></label>
+      <label class="field"><span>暱稱或座號</span><input type="text" id="inNick" maxlength="20" autocomplete="off" required placeholder="例如：12 號、小花"></label>
+      <label class="field"><span>班級或場次代碼（沒有可以不填）</span><input type="text" id="inGroup" maxlength="20" autocomplete="off" placeholder="例如：801、11/20 上午場"></label>
       <button class="btn" id="btnStart" type="submit" disabled>開始</button>
     </form>
-    <p class="save" id="saveNote">正在連線,作答紀錄稍後會開始儲存。</p>
-    <p class="note">我們只記錄你填的暱稱、作答與遊戲紀錄,不會收集真實姓名。</p>
+    <p class="save" id="saveNote">正在連線，作答紀錄稍後會開始儲存。</p>
+    <p class="note">我們只記錄你填的暱稱、作答與遊戲紀錄，不會收集真實姓名。</p>
     <p style="margin-top:28px"><a href="#admin" class="note" id="adminLink">老師後台</a></p>
   </div>
 </section>
@@ -214,9 +214,9 @@ td.num,th.num{text-align:right}
     <p class="lead">這些資料只用來分析不同背景的人學到了什麼。</p>
     <form id="bgForm" novalidate>
       <fieldset id="fsAge"><legend>你的年齡</legend></fieldset>
-      <fieldset id="fsLic"><legend>你有哪些駕照?(可複選)</legend></fieldset>
-      <fieldset id="fsBio"><legend>你有生物相關背景嗎?(可複選)</legend></fieldset>
-      <button class="btn" id="btnBg" type="submit" disabled>下一步:前測</button>
+      <fieldset id="fsLic"><legend>你有哪些駕照？（可複選）</legend></fieldset>
+      <fieldset id="fsBio"><legend>你有生物相關背景嗎？（可複選）</legend></fieldset>
+      <button class="btn" id="btnBg" type="submit" disabled>下一步：前測</button>
     </form>
   </div>
 </section>
@@ -243,14 +243,14 @@ td.num,th.num{text-align:right}
   <div class="page">
     <div class="step">前測完成</div>
     <h1>騎車回家</h1>
-    <p class="lead">天黑了,山路沒有路燈,離家還有 700 公尺。路上會有動物橫越馬路。</p>
+    <p class="lead">天黑了，山路沒有路燈，離家還有 700 公尺。路上會有動物橫越馬路。</p>
     <ul class="plain">
-      <li><b>左、右</b>:換車道,也可以在畫面上左右滑動。</li>
-      <li><b>煞車</b>:按住減速,讓動物先過。</li>
-      <li><b>油門</b>:按住加速。不按的時候維持時速 40。</li>
-      <li><b>車燈</b>:點一下開或關。</li>
+      <li><b>左、右</b>：換車道，也可以在畫面上左右滑動。</li>
+      <li><b>煞車</b>：按住減速，讓動物先過。</li>
+      <li><b>油門</b>：按住加速。不按的時候維持時速 40。</li>
+      <li><b>車燈</b>：點一下開或關。</li>
     </ul>
-    <p class="note" style="margin-top:12px">撞到動物不會結束遊戲,騎到家才會結束。用鍵盤:← → 換車道、↑ 油門、↓ 煞車、L 車燈。</p>
+    <p class="note" style="margin-top:12px">撞到動物不會結束遊戲，騎到家才會結束。用鍵盤：← → 換車道、↑ 油門、↓ 煞車、L 車燈。</p>
     <button class="btn" id="btnRide" type="button" style="margin-top:20px">出發</button>
   </div>
 </section>
@@ -284,7 +284,7 @@ td.num,th.num{text-align:right}
     <dl class="facts" id="sumFacts"></dl>
     <p class="verdict" id="sumVerdict"></p>
     <div id="sumVictims"></div>
-    <button class="btn" id="btnToLesson" type="button" style="margin-top:26px">繼續:為什麼會這樣</button>
+    <button class="btn" id="btnToLesson" type="button" style="margin-top:26px">繼續：為什麼會這樣</button>
   </div>
 </section>
 
@@ -301,7 +301,7 @@ td.num,th.num{text-align:right}
     <p class="lead" id="resLead"></p>
     <dl class="compare" id="resCompare"></dl>
     <h2>五大目的</h2>
-    <p class="note">量表分數越高越好,反向題已經轉換。</p>
+    <p class="note">量表分數越高越好，反向題已經轉換。</p>
     <div id="resGoals"></div>
     <h2>後測選擇題檢討</h2>
     <div class="review" id="resReview"></div>
@@ -314,7 +314,7 @@ td.num,th.num{text-align:right}
   <div class="page" style="max-width:980px">
     <div class="row" style="justify-content:space-between"><div class="step">後台</div><button class="btn-ghost" id="btnAdminBack" type="button">回到開始</button></div>
     <h1>作答與遊戲紀錄</h1>
-    <p class="note">需要後台密碼才能讀取資料。每個人(同一支手機或電腦)以最後一次完成的紀錄計算。完整資料也可以直接在 Google 試算表查看。</p>
+    <p class="note">需要後台密碼才能讀取資料。每個人（同一支手機或電腦）以最後一次完成的紀錄計算。完整資料也可以直接在 Google 試算表查看。</p>
     <form class="row" id="adKeyForm" style="margin:12px 0" novalidate>
       <label class="field" style="margin:0;flex:1 1 200px"><span class="note">後台密碼</span><input type="text" id="adKey" autocomplete="off"></label>
       <button class="btn-ghost" id="btnAdKey" type="submit">讀取資料</button>
@@ -333,48 +333,48 @@ td.num,th.num{text-align:right}
 'use strict';
 
 /* ════════════════════════════════════════════════════════
-   可以直接修改的內容:題目、背景調查、物種、照片
+   可以直接修改的內容：題目、背景調查、物種、照片
    ════════════════════════════════════════════════════════ */
 const GOALS = { a:'覺知', b:'知識', c:'態度', d:'技能', e:'參與' };
 const LIKERT = ['非常不同意','不同意','同意','非常同意'];
 
-/* type:'mc' 選擇題:pre 前測版、post 後測版,a 是正確選項的索引(從 0 開始)。
-   type:'likert' 量表題:pre、post 是前測與後測的題目文字。
-   rev 標記反向題,例如 rev:{post:true} 表示後測那一題計分時用 6 減去原始分數。 */
-const QV = 3;   // 題目版本。改題目時加 1,後台只統計同一版本的作答
+/* type:'mc' 選擇題：pre 前測版、post 後測版，a 是正確選項的索引（從 0 開始）。
+   type:'likert' 量表題：pre、post 是前測與後測的題目文字。
+   rev 標記反向題，例如 rev:{post:true} 表示後測那一題計分時用 6 減去原始分數。 */
+const QV = 3;   // 題目版本。改題目時加 1，後台只統計同一版本的作答
 const ITEMS = [
   { goal:'a', type:'likert', pre:'我有察覺路殺常常發生。', post:'我意識到道路上經常有動物遭車輛輾斃。' },
-  { goal:'a', type:'likert', pre:'在路上移動時,我有注意道路上的小動物。', post:'在道路上通行時,我會觀察周遭是否有小動物經過。' },
-  { goal:'a', type:'likert', pre:'我曾在路上看到動物的殘骸(被壓扁的痕跡)。', post:'我有在路面上看見動物被壓扁留下痕跡的經驗。' },
+  { goal:'a', type:'likert', pre:'在路上移動時，我有注意道路上的小動物。', post:'在道路上通行時，我會觀察周遭是否有小動物經過。' },
+  { goal:'a', type:'likert', pre:'我曾在路上看到動物的殘骸（被壓扁的痕跡）。', post:'我有在路面上看見動物被壓扁留下痕跡的經驗。' },
   { goal:'b', type:'mc',
-    pre:{ q:'蛇常在夜晚出現在柏油路上,主要原因是?', o:['路面上有比較多食物','蛇是變溫動物','柏油的氣味會吸引蛇','蛇喜歡被車燈照到'], a:1 },
-    post:{ q:'涼爽的夜晚,下列哪一種動物最可能為了取暖而停留在柏油路上?', o:['石虎','領角鴞','雨傘節','山羌'], a:2 } },
+    pre:{ q:'蛇常在夜晚出現在柏油路上，主要原因是？', o:['路面上有比較多食物','蛇是變溫動物','柏油的氣味會吸引蛇','蛇喜歡被車燈照到'], a:1 },
+    post:{ q:'涼爽的夜晚，下列哪一種動物最可能為了取暖而停留在柏油路上？', o:['石虎','領角鴞','雨傘節','山羌'], a:2 } },
   { goal:'b', type:'mc',
-    pre:{ q:'每年夏秋,墾丁海岸公路上常出現大量陸蟹,牠們為什麼要過馬路?', o:['躲避颱風','尋找新的洞穴','抱卵的母蟹要到海邊釋放幼體','被路燈吸引'], a:2 },
-    post:{ q:'墾丁的陸蟹每年夏秋大量橫越公路,和下列哪一種行為有關?', o:['遷徙過冬','求偶打鬥','脫殼換殼','母蟹降海釋幼'], a:3 } },
+    pre:{ q:'每年夏秋，墾丁海岸公路上常出現大量陸蟹，牠們為什麼要過馬路？', o:['躲避颱風','尋找新的洞穴','抱卵的母蟹要到海邊釋放幼體','被路燈吸引'], a:2 },
+    post:{ q:'墾丁的陸蟹每年夏秋大量橫越公路，和下列哪一種行為有關？', o:['遷徙過冬','求偶打鬥','脫殼換殼','母蟹降海釋幼'], a:3 } },
   { goal:'b', type:'mc',
-    pre:{ q:'在路死觀察網的紀錄上,路殺數量最多的物種種類為何?', o:['爬蟲類','哺乳類','鳥類','兩棲類'], a:3 },
-    post:{ q:'下列哪一類群的動物在台灣道路上被車撞死的紀錄數量最多?', o:['蟾蜍、青蛙','烏龜、蝴蝶','鵝、麻雀','貓、狗'], a:0 } },
+    pre:{ q:'在路死觀察網的紀錄上，路殺數量最多的物種種類為何？', o:['爬蟲類','哺乳類','鳥類','兩棲類'], a:3 },
+    post:{ q:'下列哪一類群的動物在台灣道路上被車撞死的紀錄數量最多？', o:['蟾蜍、青蛙','烏龜、蝴蝶','鵝、麻雀','貓、狗'], a:0 } },
   { goal:'b', type:'mc',
-    pre:{ q:'將路殺的屍體從道路上移到道路外,主要是為了:', o:['避免車禍','避免再次輾過的心理陰影','避免被其他動物食用','避免二次路殺'], a:3 },
-    post:{ q:'下列關於二次路殺的敘述,何者正確?', o:[
-      '將屍體移動到路邊時,為避免破壞屍體,徒手移動是最好的方法。',
-      '二次路殺是指動物為了取食或靠近路面上的路殺動物屍體,結果自己也遭行經車輛撞擊或輾壓致死的現象。',
-      '二次路殺是指同一隻動物在同一個路段上,連續被兩輛不同的行經車輛輾壓的現象。',
-      '發現二次路殺的屍體時,因為屍體已經殘缺不全,所以不需要拍照或上傳至「路殺社」等公民科學平台。'], a:1 } },
+    pre:{ q:'將路殺的屍體從道路上移到道路外，主要是為了：', o:['避免車禍','避免再次輾過的心理陰影','避免被其他動物食用','避免二次路殺'], a:3 },
+    post:{ q:'下列關於二次路殺的敘述，何者正確？', o:[
+      '將屍體移動到路邊時，為避免破壞屍體，徒手移動是最好的方法。',
+      '二次路殺是指動物為了取食或靠近路面上的路殺動物屍體，結果自己也遭行經車輛撞擊或輾壓致死的現象。',
+      '二次路殺是指同一隻動物在同一個路段上，連續被兩輛不同的行經車輛輾壓的現象。',
+      '發現二次路殺的屍體時，因為屍體已經殘缺不全，所以不需要拍照或上傳至「路殺社」等公民科學平台。'], a:1 } },
   { goal:'b', type:'mc',
-    pre:{ q:'在路上發現被撞死的動物,要回報給路殺社時,哪一組資訊最重要?', o:['自己的騎車速度和天氣','動物的照片、發現的地點和時間','動物大概的重量','當時路上有幾台車'], a:1 },
-    post:{ q:'小明在郊區公路旁發現一隻倒地死亡的鳥類,他想將資料上傳到「路殺社」平台協助生態統計。請問在回報時,哪一組資訊對於科學分析最為重要?', o:[
+    pre:{ q:'在路上發現被撞死的動物，要回報給路殺社時，哪一組資訊最重要？', o:['自己的騎車速度和天氣','動物的照片、發現的地點和時間','動物大概的重量','當時路上有幾台車'], a:1 },
+    post:{ q:'小明在郊區公路旁發現一隻倒地死亡的鳥類，他想將資料上傳到「路殺社」平台協助生態統計。請問在回報時，哪一組資訊對於科學分析最為重要？', o:[
       '發現時的天氣狀況與當時路上的車流量','清晰的鳥類照片、發現的精確地點與日期時間','鳥類大概的體重與當天小明的騎車時速','發現地點周邊的商店名稱與路燈數量'], a:1 } },
   { goal:'c', type:'likert', pre:'我在乎在道路上被撞死的野生動物。', post:'我不在乎在道路上被撞死的野生動物。', rev:{ post:true } },
-  { goal:'c', type:'likert', pre:'我願意在動物可能出沒的路段放慢速度。', post:'為了保護野生動物,我願意在動物常出沒的路段減速慢行。' },
-  { goal:'c', type:'likert', pre:'我認為開路或修路時,應該考慮野生動物的需求。', post:'我認為在進行任何道路開發或修繕工程時,皆應將野生動物的安全通行需求納入考量。' },
+  { goal:'c', type:'likert', pre:'我願意在動物可能出沒的路段放慢速度。', post:'為了保護野生動物，我願意在動物常出沒的路段減速慢行。' },
+  { goal:'c', type:'likert', pre:'我認為開路或修路時，應該考慮野生動物的需求。', post:'我認為在進行任何道路開發或修繕工程時，皆應將野生動物的安全通行需求納入考量。' },
   { goal:'d', type:'likert', pre:'我知道為什麼要避免路殺。', post:'我知道要避免路殺的原因。' },
-  { goal:'d', type:'likert', pre:'我知道要怎麼移動生物被路殺的屍體。', post:'在情況允許下,我知道可以如何移動動物的屍體。' },
-  { goal:'d', type:'likert', pre:'發生路殺時,我知道可以去哪些平台通報。', post:'發生路殺時,我知道有哪些平台可以通報。' },
-  { goal:'e', type:'likert', pre:'在經過淺山、河濱等野生動物較多的路段時,我願意放慢車速。', post:'在經過淺山、河濱等野生動物較多的路段時,我不願意放慢車速。', rev:{ post:true } },
-  { goal:'e', type:'likert', pre:'看到路殺的屍體時,我願意把屍體移到路邊。', post:'在看到路殺屍體時,我願意把屍體移到路邊。' },
-  { goal:'e', type:'likert', pre:'若不幸發生路殺,我願意在路死觀察網等平台通報。', post:'若不幸發生路殺,我願意在路死觀察網等平台通報。' },
+  { goal:'d', type:'likert', pre:'我知道要怎麼移動生物被路殺的屍體。', post:'在情況允許下，我知道可以如何移動動物的屍體。' },
+  { goal:'d', type:'likert', pre:'發生路殺時，我知道可以去哪些平台通報。', post:'發生路殺時，我知道有哪些平台可以通報。' },
+  { goal:'e', type:'likert', pre:'在經過淺山、河濱等野生動物較多的路段時，我願意放慢車速。', post:'在經過淺山、河濱等野生動物較多的路段時，我不願意放慢車速。', rev:{ post:true } },
+  { goal:'e', type:'likert', pre:'看到路殺的屍體時，我願意把屍體移到路邊。', post:'在看到路殺屍體時，我願意把屍體移到路邊。' },
+  { goal:'e', type:'likert', pre:'若不幸發生路殺，我願意在路死觀察網等平台通報。', post:'若不幸發生路殺，我願意在路死觀察網等平台通報。' },
 ];
 const lkVal = (it, phase, v) => v == null ? null : (it.rev && it.rev[phase] ? 5 - v : v);
 
@@ -384,7 +384,7 @@ const BG = {
   bio:{ el:'fsBio', name:'bio', multi:true, none:'沒有', opts:['就讀或畢業於生物、生態、森林等相關科系','從事生物或保育相關工作','修過相關課程或參加過生態活動','沒有'] },
 };
 
-/* 照片:之後把網址填進來就會取代示意圖。dead 是路殺照片(預設加馬賽克),alive 是活體照片,credit 是出處 */
+/* 照片：之後把網址填進來就會取代示意圖。dead 是路殺照片（預設加馬賽克），alive 是活體照片，credit 是出處 */
 const PHOTOS = {
   // toad: { dead:'', alive:'', credit:'' },
 };
@@ -418,7 +418,7 @@ function bake(name, tint){
 }
 const IMG = {}, GHOST = {};
 for (const k in DATA.sprites){ IMG[k] = bake(k); GHOST[k] = bake(k, '#cfe3ff'); }
-/* 動物圖:用向量畫在高解析度的畫布上(R 倍),遊戲和解說頁共用。頭一律朝左,地面在圖的底邊。 */
+/* 動物圖：用向量畫在高解析度的畫布上（R 倍），遊戲和解說頁共用。頭一律朝左，地面在圖的底邊。 */
 const R = 8;
 const TAU = Math.PI * 2;
 const E = (x, cx, cy, rx, ry, f, rot) => { x.fillStyle = f; x.beginPath(); x.ellipse(cx, cy, rx, ry, rot || 0, 0, TAU); x.fill(); };
@@ -571,45 +571,45 @@ const BW = im => im.bw || im.width, BH = im => im.bh || im.height;
 
 
 /* ════════════════════════════════════════════════════════
-   物種:spr 圖、len 實際長度(公尺)、v 橫越速度(公尺/秒)、w 出現權重(爬蟲兩棲較高)
+   物種：spr 圖、len 實際長度（公尺）、v 橫越速度（公尺/秒）、w 出現權重（爬蟲兩棲較高）
    ════════════════════════════════════════════════════════ */
 const SP = {
   toad:{ name:'黑眶蟾蜍', tag:'兩棲類', spr:'toad', len:.12, v:.45, hop:true, w:3, eyes:[[2,1]], shine:'#e9dc9a',
-    who:'台灣平地到低海拔最常見的蟾蜍,眼睛周圍有一圈黑色的稜脊。',
-    why:'下雨的溫暖夜晚會大量出現在路面上覓食、移動。體型小、顏色又像柏油,騎士常常壓過去了都不知道。' },
+    who:'台灣平地到低海拔最常見的蟾蜍，眼睛周圍及嘴唇附近有一圈黑色的稜脊。',
+    why:'雨後常會增加活動，繁殖季也會移動到水域。體色與柏油路面相近，夜間不容易被駕駛人注意。' },
   pangu:{ name:'盤古蟾蜍', tag:'兩棲類|台灣特有種', spr:'pangu', len:.13, v:.4, hop:true, w:2, eyes:[[2,1]], shine:'#e9c98a',
-    who:'台灣特有的蟾蜍,從平地到高海拔山區都有,皮膚上有許多疣粒。',
-    why:'秋冬是牠們的繁殖季,常在寒冷的雨夜成群移動到水邊,這時山路上很容易出現被輾過的盤古蟾蜍。' },
+    who:'台灣特有的蟾蜍，從平地到高海拔山區都有，皮膚上有許多疣粒。',
+    why:'秋冬是牠們的繁殖季，會聚集並移動至水域繁殖，容易出現正在移動的盤古蟾蜍。' },
   frog:{ name:'澤蛙', tag:'兩棲類', spr:'frog', len:.1, v:.55, hop:true, w:2, eyes:[[3,1]], shine:'#e8e0a0',
-    who:'稻田、水溝邊最常見的蛙類之一,叫聲像「給、給、給」。',
-    why:'雨後的夜晚會在路面上活動,捕食被路燈吸引來的昆蟲。' },
+    who:'稻田、水溝邊最常見的蛙類之一，叫聲是連續的「嘓、嘓、蟈」。',
+    why:'春夏季雨後的夜晚特別活躍，常在水域周圍活動、鳴叫，也可能在移動覓食時穿越道路。' },
   snake:{ name:'雨傘節', tag:'爬蟲類|毒蛇', spr:'snake', len:.9, v:.5, w:2, eyes:[[1,3]],
-    who:'黑白相間的夜行性毒蛇,通常不會主動攻擊人。',
-    why:'蛇是變溫動物,夜裡會爬到還留著白天餘溫的柏油路上。黑白的身體在燈光下很顯眼,在暗處幾乎看不見。' },
+    who:'黑白相間的夜行性毒蛇，通常不會主動攻擊人，但毒性極強。',
+    why:'雨傘節也可能在夜間移動或覓食時穿越道路，黑白相間的身體則可能在車燈照射下顯得明顯。' },
   habu:{ name:'龜殼花', tag:'爬蟲類|毒蛇', spr:'habu', len:.9, v:.45, w:2, eyes:[[1,3]],
-    who:'夜行性毒蛇,背上的深色斑紋像龜殼。',
-    why:'路殺社 2012 到 2017 年的統計中,記錄到 1,562 隻龜殼花被路殺,是記錄最多的物種之一。' },
+    who:'夜行性毒蛇，背上的深色斑紋像龜殼。',
+    why:'路殺社 2012 到 2017 年的統計中，記錄到 1,562 筆龜殼花被路殺，是記錄最多的物種之一。' },
   green:{ name:'赤尾青竹絲', tag:'爬蟲類|毒蛇', spr:'green', len:.6, v:.4, w:2, eyes:[[1,3]],
-    who:'全身翠綠、尾端紅褐色的毒蛇,常在溪邊樹叢活動。',
-    why:'牠會在夜間移動覓食,穿越溪谷旁的山區道路。' },
+    who:'全身翠綠、尾端紅褐色的毒蛇，常在中低海拔的樹林、溪邊樹叢活動。',
+    why:'牠以夜間活動為主，會在樹叢間移動或尋找獵物，穿越溪谷附近道路時，容易遭到車輛撞擊。' },
   turtle:{ name:'食蛇龜', tag:'爬蟲類|保育類', spr:'turtle', len:.18, v:.12, w:2, eyes:[[0,3]], shine:'#f2d95c',
-    who:'住在低海拔森林的陸龜,腹甲可以完全闔上。名字裡有蛇,但牠其實不吃蛇。',
-    why:'牠走得很慢,橫越一條馬路要花很久,闔上殼也擋不住車輪。' },
+    who:'生活在低海拔丘陵及潮濕森林底層的陸龜，腹甲能夠完全閉合保護頭部及四肢。',
+    why:'食蛇龜移動速度緩慢，穿越道路需要較長時間，即使能將龜殼闔上，也無法抵擋車輛輾壓。' },
   cat:{ name:'石虎', tag:'哺乳類|瀕臨絕種保育類', spr:'cat', len:.65, v:1.3, w:1, eyes:[[1,4],[5,4]], shine:'#c9ff7a', freeze:true,
-    who:'台灣僅存的原生野生貓科動物,估計全台只剩 500 隻左右,主要住在苗栗、台中、南投的淺山。',
-    why:'牠的活動範圍常被道路切開,覓食時不得不穿越馬路。被車燈照到時,牠可能會愣在原地。' },
+    who:'台灣現存唯一的原生野生貓科動物，主要分布在苗栗、台中、南投等地的淺山地區。',
+    why:'隨著道路開發，原本連續的棲地逐漸被切割，石虎在覓食及移動時經常需要穿越道路，增加路殺風險。' },
   pangolin:{ name:'穿山甲', tag:'哺乳類|保育類', spr:'pangolin', len:.7, v:.35, w:1, curl:true,
-    who:'夜行性,用長長的舌頭舔食螞蟻和白蟻。',
-    why:'遇到危險會縮成一顆球。這招對掠食者很有效,對車子完全沒用。' },
+    who:'夜行性，用長長的舌頭舔食螞蟻和白蟻。',
+    why:'遇到危險會縮成一顆球，以鱗片保護自己。這種防禦方式能抵擋部分天敵，卻無法承受車輛輾壓。' },
   civet:{ name:'白鼻心', tag:'哺乳類', spr:'civet', len:.7, v:1.6, w:1, eyes:[[1,3],[4,3]], shine:'#ffe08a',
-    who:'從額頭到鼻尖有一道白色條紋,夜行性,很會爬樹,最愛吃果實。',
-    why:'牠會下到地面穿越道路,在樹林和果園之間來回覓食。' },
+    who:'從額頭到鼻尖有一道白色條紋，夜行性，很會爬樹，喜愛吃果實。',
+    why:'牠會下到地面穿越道路，隨著果實成熟的季節移動覓食，在樹林和果園之間來回穿梭。' },
   crab:{ name:'陸蟹', tag:'甲殼類', spr:'crab', len:.12, v:.5, w:1, wiggle:true,
-    who:'住在海岸林裡的螃蟹,墾丁是台灣陸蟹種類最多的地方。',
-    why:'繁殖季時,抱卵的母蟹必須穿越海岸公路,到海邊釋放幼體。' },
+    who:'生活在海岸林、河口等環境的螃蟹，墾丁是台灣陸蟹種類及多樣性極高的地區。',
+    why:'每年繁殖季，部分抱卵的母蟹必須穿越海岸公路，到海邊釋放幼生，這段遷移過程容易受到車輛威脅。' },
   owl:{ name:'領角鴞', tag:'鳥類|保育類', spr:'owl_a', fly:true, len:.45, v:3.2, w:1, alt:1.0, eyes:[[8,2],[11,2]], shine:'#ffb36b',
-    who:'住在淺山和都市公園的小型貓頭鷹。',
-    why:'牠會沿著道路低飛,捕捉被燈光吸引的昆蟲和路邊的老鼠,結果自己飛進車流。' },
+    who:'生活在淺山森林、鄉間及都市公園的小型貓頭鷹，具有橙紅色的眼睛和明顯的耳羽。',
+    why:'牠是夜行性動物，會在夜間捕捉昆蟲、鳥類及小型哺乳類，可能因穿越車道而遭到車輛撞擊。' },
 };
 for (const k in SP){ const v = VEC[SP[k].spr]; if (v) SP[k].eyes = v.eyes.length ? v.eyes : null; }
 const SP_KEYS = Object.keys(SP);
@@ -651,7 +651,7 @@ function dwellSec(){ const o = {}; for (const k in RUN.dwellMs) o[k] = Math.roun
 /* ════════════════════════════════════════════════════════
    儲存
    ════════════════════════════════════════════════════════ */
-/* 把 Apps Script 部署後得到的網址貼在這裡(以 /exec 結尾) */
+/* 把 Apps Script 部署後得到的網址貼在這裡（以 /exec 結尾） */
 const API_URL = 'https://script.google.com/macros/s/AKfycbz3Vs01XfaaIKY4d5dxyVjgtZYH0G2oPaerkDncVTTua45rU_eLU2Mg1efF6OOfEg5H/exec';
 const API_OK = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API_URL);
 
@@ -665,7 +665,7 @@ const UID = (() => {
   try { let v = localStorage.getItem('yelu.device'); if (!v){ v = make(); localStorage.setItem('yelu.device', v); } return v; }
   catch (e){ return make(); }
 })();
-setSave(API_OK ? true : false, API_OK ? '作答紀錄會自動儲存。' : '尚未設定儲存網址,可以作答,但紀錄不會進入後台。');
+setSave(API_OK ? true : false, API_OK ? '作答紀錄會自動儲存。' : '尚未設定儲存網址，可以作答，但紀錄不會進入後台。');
 
 let saving = Promise.resolve();
 function persist(){
@@ -679,7 +679,7 @@ function persist(){
     const j = await res.json();
     if (!j.ok) throw new Error(j.error || 'save');
     if (saveOK !== true) setSave(true, '作答紀錄會自動儲存。');
-  }).catch(e => { setSave(false, '剛才的紀錄沒有存到,請確認網路後繼續,下一步會再試一次。'); });
+  }).catch(e => { setSave(false, '剛才的紀錄沒有存到，請確認網路後繼續，下一步會再試一次。'); });
 }
 
 /* ════════════════════════════════════════════════════════
@@ -733,7 +733,7 @@ let Q = null;
 function startQuiz(phase){
   Q = { phase, i:0, ans: new Array(ITEMS.length).fill(null) };
   $('qPhase').textContent = phase === 'pre' ? '前測' : '後測';
-  $('qIntro').textContent = phase === 'pre' ? '先憑你現在的想法作答,不知道就選最接近的。' : '題目和前測不同,請依你現在的理解作答。';
+  $('qIntro').textContent = phase === 'pre' ? '先憑你現在的想法作答，不知道就選最接近的。' : '題目和前測不同，請依你現在的理解作答。';
   show('s-quiz', phase); renderQ();
 }
 function itemView(it, phase){ return it.type === 'likert' ? { q: it[phase] || it.q } : it[phase]; }
@@ -752,7 +752,7 @@ function renderQ(){
   } else {
     const g = document.createElement('div'); g.className = 'likert'; g.setAttribute('role', 'radiogroup');
     for (let k = 1; k <= 4; k++){ const l = document.createElement('label'); l.title = LIKERT[k - 1];
-      l.innerHTML = '<input type="radio" name="qa" id="qa' + k + '" value="' + k + '" aria-label="' + k + ' 分,' + LIKERT[k - 1] + '"><small>' + LIKERT[k - 1] + '</small>' + k; g.appendChild(l); }
+      l.innerHTML = '<input type="radio" name="qa" id="qa' + k + '" value="' + k + '" aria-label="' + k + ' 分，' + LIKERT[k - 1] + '"><small>' + LIKERT[k - 1] + '</small>' + k; g.appendChild(l); }
     box.appendChild(g);
   }
   const prev = Q.ans[Q.i];
@@ -785,7 +785,7 @@ function score(phase, ans){
    ════════════════════════════════════════════════════════ */
 const GOAL_M = 700, BASE = 40, MAX = 80, MIN = 10, DOOM_KMH = 60;
 const LANES = [-3.4, 0, 3.4], ROAD = 5.1, CAMH = 1.1;
-const VIS = 30, NEAR = 6;   // 近光燈約照亮 30 公尺;不開燈只看得到大約 6 公尺
+const VIS = 30, NEAR = 6;   // 近光燈約照亮 30 公尺；不開燈只看得到大約 6 公尺
 const stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d');
 const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
 let LW = 240, LH = 200, HY = 80, F = 250, U = 1;
@@ -796,7 +796,7 @@ function resetGame(){
   Object.assign(G, { state:'play', t:0, pos:0, kmh:BASE, lane:1, camX:0, light:false, lightAmt:0, gas:false, brake:false,
     animals:[], nextSpawn:42, lastDoom:-9, kills:[], passed:0, maxKmh:BASE, litTime:0, flash:0, shake:0, homeT:0, ghosts:[], lastType:'' });
   syncLight(); $('cLight').classList.add('nudge');
-  toast('太暗了?試試車燈');
+  toast('太暗了？試試車燈');
 }
 function fit(){
   const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
@@ -833,7 +833,7 @@ function hitAnimal(a){
   a.hit = true; G.kills.push({ type:a.type, kmh:Math.round(G.kmh), light:G.light, doom:a.doom, m:Math.round(G.pos) });
   G.ghosts.push({ type:a.type, t:0, side: G.ghosts.length % 2 });
   G.flash = .35; G.shake = .3;
-  toast((a.doom ? '騎太快,來不及看見牠。' : '') + '撞死了一隻' + SP[a.type].name, true);
+  toast((a.doom ? '騎太快，來不及看見牠。' : '') + '撞死了一隻' + SP[a.type].name, true);
   try { navigator.vibrate && navigator.vibrate(90); } catch (e) {}
 }
 
@@ -886,7 +886,7 @@ function update(dt){
   }
 }
 
-/* 投影:世界座標(x 橫向公尺,z 前方距離公尺)→ 畫面 */
+/* 投影：世界座標（x 橫向公尺，z 前方距離公尺）→ 畫面 */
 const sx = (x, z) => LW / 2 + (x - G.camX) * F / z;
 const sy = (z, alt) => HY + (CAMH - (alt || 0)) * F / z;
 
@@ -912,7 +912,7 @@ function drawScene(){
     const h2 = 7 + 5 * Math.sin(wx * .05 + 2) + 3 * Math.sin(wx * .13);
     c.fillStyle = '#0d1630'; c.fillRect(x, HY - h2, 2, h2);
   }
-  // 地面:逐列畫出路面、車道線、路肩
+  // 地面：逐列畫出路面、車道線、路肩
   for (let y = HY + 1 / U; y < LH + 2; y += 1 / U){
     const z = CAMH * F / (y - HY);
     c.fillStyle = (Math.floor((z + G.pos) / 3) % 2) ? '#173a26' : '#143422';
@@ -926,7 +926,7 @@ function drawScene(){
       c.fillRect(sx(-1.7, z) - lw / 2, y, lw, rh); c.fillRect(sx(1.7, z) - lw / 2, y, lw, rh);
     }
   }
-  // 路邊物件與動物,由遠到近
+  // 路邊物件與動物，由遠到近
   const items = [];
   const seg = 9, first = Math.floor(G.pos / seg);
   for (let i = first + 1; i < first + 13; i++){
@@ -976,7 +976,7 @@ function drawScene(){
       a._box = { x0, y0, w, h, scale, flip: a.dir > 0 && !a.doom, name };
     }
   }
-  // 黑暗:只有車燈照到和車頭附近看得見
+  // 黑暗：只有車燈照到和車頭附近看得見
   const m = mctx; m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = 'source-over';
   m.clearRect(0, 0, mask.width, mask.height); m.setTransform(U, 0, 0, U, 0, 0);
   const top = HY - 30;
@@ -1001,7 +1001,7 @@ function drawScene(){
   c.drawImage(mask, 0, 0);
   c.setTransform(U, 0, 0, U, ox * U, oy * U);
 
-  // 會反光的東西:護欄反光片、警示牌、動物的眼睛
+  // 會反光的東西：護欄反光片、警示牌、動物的眼睛
   if (G.lightAmt > .3){
     const reach = VIS * 1.7;
     for (const it of items){
@@ -1134,7 +1134,7 @@ addEventListener('keyup', e => {
 addEventListener('blur', () => { setGas(false); setBrake(false); });
 
 /* ════════════════════════════════════════════════════════
-   結算:被撞死的動物與照片
+   結算：被撞死的動物與照片
    ════════════════════════════════════════════════════════ */
 function placeholder(type, dead, clear){
   const c = document.createElement('canvas'), W = 160, H = 120; c.width = W * 2; c.height = H * 2;
@@ -1197,15 +1197,15 @@ function showSummary(){
     '<div><dt>平安讓過</dt><dd>' + g.passed + '<small>隻</small></dd></div>' +
     '<div><dt>最高時速</dt><dd class="' + (g.maxKmh >= DOOM_KMH ? 'red' : '') + '">' + g.maxKmh + '<small>km/h</small></dd></div>';
   let v;
-  if (!g.kills) v = '你花了 ' + g.timeSec + ' 秒回到家,車燈開了 ' + g.litPct + '% 的時間。慢一點、看得遠一點,牠們就有機會過完馬路。';
-  else if (g.speedKills) v = '其中 ' + g.speedKills + ' 隻,是在你時速超過 ' + DOOM_KMH + ' 公里時撞上的。騎太快,動物出現在眼前時已經來不及反應。';
-  else if (g.litPct < 50) v = '你只有 ' + g.litPct + '% 的時間開著車燈。在沒有路燈的山路上,不開燈幾乎看不到前方的動物。';
-  else v = '你開了燈,也沒有騎快,還是撞上了。這說明只靠駕駛人小心不夠,道路本身也需要動物通道和防護網。';
+  if (!g.kills) v = '你花了 ' + g.timeSec + ' 秒回到家，車燈開了 ' + g.litPct + '% 的時間。慢一點、看得遠一點，牠們就有機會過完馬路。';
+  else if (g.speedKills) v = '其中 ' + g.speedKills + ' 隻，是在你時速超過 ' + DOOM_KMH + ' 公里時撞上的。騎太快，動物出現在眼前時已經來不及反應。';
+  else if (g.litPct < 50) v = '你只有 ' + g.litPct + '% 的時間開著車燈。在沒有路燈的山路上，不開燈幾乎看不到前方的動物。';
+  else v = '你開了燈，也沒有騎快，還是撞上了。這說明只靠駕駛人小心不夠，道路本身也需要動物通道和防護網。';
   $('sumVerdict').textContent = v;
   const box = $('sumVictims'); box.innerHTML = '';
   if (g.kills){
     const h = document.createElement('h2'); h.textContent = '被你撞死的動物'; box.appendChild(h);
-    const n = document.createElement('p'); n.className = 'note'; n.textContent = '路殺照片預設加上馬賽克,想看清楚可以點開。'; box.appendChild(n);
+    const n = document.createElement('p'); n.className = 'note'; n.textContent = '路殺照片預設加上馬賽克，想看清楚可以點開。'; box.appendChild(n);
     const wrap = document.createElement('div'); wrap.className = 'victims';
     for (const type in g.killsBySpecies){
       const s = SP[type], art = document.createElement('article'); art.className = 'victim';
@@ -1231,44 +1231,44 @@ function stopRow(kmh, you){
 function showLesson(){
   const g = RUN.game, met = new Set(Object.keys(g.killsBySpecies));
   let h = '<div class="step">解說</div><h1>為什麼會撞上</h1>';
-  h += '<h2>看得到,停得下來嗎</h2><p>機車近光燈大約只能照亮前方 30 公尺。從看見動物、按下煞車,到車子完全停住,需要一段距離。車速變兩倍,煞車距離大約變成四倍。</p>';
+  h += '<h2>看得到，停得下來嗎</h2><p>機車近光燈大約只能照亮前方 30 公尺。從看見動物、按下煞車，到車子完全停住，需要一段距離。車速變兩倍，煞車距離大約變成四倍。</p>';
   h += '<div class="stop"><div class="beam"><span>近光燈約 30 公尺</span></div>' + stopRow(40) + stopRow(60) + stopRow(80) + ([40,60,80].includes(g.maxKmh) ? '' : stopRow(g.maxKmh, true)) + '</div>';
-  h += '<p class="note">紅色部分超出車燈照得到的範圍:看見牠的時候,已經停不下來了。以反應時間 1 秒、乾燥路面估算。</p>';
-  h += '<p>在遊戲裡,時速超過 ' + DOOM_KMH + ' 公里就一定會撞上下一隻動物,因為牠出現時,你已經沒有時間反應。' + (g.speedKills ? '你這次有 ' + g.speedKills + ' 隻是這樣撞上的。' : '') + '</p>';
+  h += '<p class="note">紅色部分超出車燈照得到的範圍：看見牠的時候，已經停不下來了。以反應時間 1 秒、乾燥路面估算。</p>';
+  h += '<p>在遊戲裡，時速超過 ' + DOOM_KMH + ' 公里就一定會撞上下一隻動物，因為牠出現時，你已經沒有時間反應。' + (g.speedKills ? '你這次有 ' + g.speedKills + ' 隻是這樣撞上的。' : '') + '</p>';
   h += '<h2>今晚路上的動物</h2><p class="note">紅框是你撞到的。點開看牠是誰、為什麼在路上。</p><div class="dex" id="dex"></div>';
-  h += '<h2>路殺是什麼</h2><p>野生動物在道路上被車撞死,就叫路殺。道路把森林、溪流和海岸切開,動物要覓食、找伴侶、繁殖,就得過馬路。</p>';
-  h += '<p>夜晚特別危險:很多動物在夜間活動;蛇這類變溫動物會爬上還留著餘溫的柏油路;下雨的夜裡,蛙和蟾蜍會成群出來活動。研究人員估計,實際被撞死的動物遠比被記錄到的多。</p>';
-  h += '<p><b>哪一類動物最常被撞?</b>路殺社 2018 到 2020 年在固定路線做系統性調查,被撞死的動物有 59% 是兩棲類(蛙和蟾蜍),其次是爬蟲類 21%、鳥類 11%、哺乳類 8%。民眾隨手回報的紀錄則以爬蟲類最多,因為蛙類體型小、很快被輾碎,常常沒有人注意到。</p>';
-  h += '<h2>二次路殺:一隻引來下一隻</h2>';
-  h += '<p>動物被撞死後,屍體如果留在路面上,會吸引其他動物靠近取食或查看,結果牠們也被車撞死。這就叫<b>二次路殺</b>。</p>';
+  h += '<h2>路殺是什麼</h2><p>野生動物在道路上被車撞死，就叫路殺。道路把森林、溪流和海岸切開，動物要覓食、找伴侶、繁殖，就得過馬路。</p>';
+  h += '<p>夜晚特別危險：很多動物在夜間活動；蛇這類變溫動物會爬上還留著餘溫的柏油路；下雨的夜裡，蛙和蟾蜍會成群出來活動。研究人員估計，實際被撞死的動物遠比被記錄到的多。</p>';
+  h += '<p><b>哪一類動物最常被撞？</b>路殺社 2018 到 2020 年在固定路線做系統性調查，被撞死的動物有 59% 是兩棲類（蛙和蟾蜍），其次是爬蟲類 21%、鳥類 11%、哺乳類 8%。民眾隨手回報的紀錄則以爬蟲類最多，因為蛙類體型小、很快被輾碎，常常沒有人注意到。</p>';
+  h += '<h2>二次路殺：一隻引來下一隻</h2>';
+  h += '<p>動物被撞死後，屍體如果留在路面上，會吸引其他動物靠近取食或查看，結果牠們也被車撞死。這就叫<b>二次路殺</b>。</p>';
   h += '<div class="chain" id="chain"></div>';
-  h += '<p><b>誰容易被二次路殺</b>:吃腐肉或吃小動物的動物最危險,例如烏鴉、黑鳶等鳥類,以及鼬獾、貓狗。夜行性的貓頭鷹也會被路面上的死蛙、死老鼠吸引,低飛下來時撞上車子。</p>';
-  h += '<p><b>為什麼要在意</b>:一隻常見的蟾蜍被撞死,可能讓一隻保育類的領角鴞跟著送命。路殺不只是一隻動物的死亡,還可能一連串地發生在同一個地點。</p>';
-  h += '<p><b>怎麼預防</b>:在確定安全的前提下,把路面上的屍體移到道路外,就能切斷這條連鎖。移動前記得先拍照記錄,殘缺不全的屍體,包括二次路殺的屍體,一樣值得上傳到路殺社。</p>';
-  if (g.kills) h += '<p class="note">你這趟留下了 ' + g.kills + ' 隻動物的屍體在路上。真實的山路上,每一隻都可能引來下一隻。</p>';
-  h += '<h2>遇到路殺的動物,可以怎麼做</h2>';
+  h += '<p><b>誰容易被二次路殺</b>：吃腐肉或吃小動物的動物最危險，例如烏鴉、黑鳶等鳥類，以及鼬獾、貓狗。夜行性的貓頭鷹也會被路面上的死蛙、死老鼠吸引，低飛下來時撞上車子。</p>';
+  h += '<p><b>為什麼要在意</b>：一隻常見的蟾蜍被撞死，可能讓一隻保育類的領角鴞跟著送命。路殺不只是一隻動物的死亡，還可能一連串地發生在同一個地點。</p>';
+  h += '<p><b>怎麼預防</b>：在確定安全的前提下，把路面上的屍體移到道路外，就能切斷這條連鎖。移動前記得先拍照記錄，殘缺不全的屍體，包括二次路殺的屍體，一樣值得上傳到路殺社。</p>';
+  if (g.kills) h += '<p class="note">你這趟留下了 ' + g.kills + ' 隻動物的屍體在路上。真實的山路上，每一隻都可能引來下一隻。</p>';
+  h += '<h2>遇到路殺的動物，可以怎麼做</h2>';
   h += '<ol class="plain">';
-  h += '<li><b>先確定自己安全</b>:把車停到路肩,注意來車。車多、車速快的路段不要下車。</li>';
-  h += '<li><b>拍照記錄</b>:拍下動物全身,記下發現的地點和日期時間。手機照片通常會自動帶有定位和時間。屍體殘缺不全也一樣有記錄價值。</li>';
-  h += '<li><b>移到道路外</b>:戴手套,或用塑膠袋套住手、用樹枝或夾子,把屍體移到路邊草叢等車輛不會經過的地方。不要徒手碰觸,有些屍體可能帶有病原,毒蛇死後也可能反射性咬人。</li>';
-  h += '<li><b>洗手</b>:處理完用肥皂洗手。</li>';
-  h += '<li><b>上傳通報</b>:把照片和資訊上傳到臺灣動物路死觀察網,或臉書社團「路殺社」。</li></ol>';
+  h += '<li><b>先確定自己安全</b>：把車停到路肩，注意來車。車多、車速快的路段不要下車。</li>';
+  h += '<li><b>拍照記錄</b>：拍下動物全身，記下發現的地點和日期時間。手機照片通常會自動帶有定位和時間。屍體殘缺不全也一樣有記錄價值。</li>';
+  h += '<li><b>移到道路外</b>：戴手套，或用塑膠袋套住手、用樹枝或夾子，把屍體移到路邊草叢等車輛不會經過的地方。不要徒手碰觸，有些屍體可能帶有病原，毒蛇死後也可能反射性咬人。</li>';
+  h += '<li><b>洗手</b>：處理完用肥皂洗手。</li>';
+  h += '<li><b>上傳通報</b>：把照片和資訊上傳到臺灣動物路死觀察網，或臉書社團「路殺社」。</li></ol>';
   h += '<h2>認識路殺社</h2><div class="club">';
-  h += '<p><b>臺灣動物路死觀察網</b>,大家都叫它「路殺社」。2011 年由特有生物研究保育中心的研究員林德恩發起,一開始只是在臉書上分享路上死掉的蛇,後來變成全台民眾一起參與的公民科學計畫。</p>';
+  h += '<p><b>臺灣動物路死觀察網</b>，大家都叫它「路殺社」。2011 年由特有生物研究保育中心的研究員林德恩發起，一開始只是在臉書上分享路上死掉的蛇，後來變成全台民眾一起參與的公民科學計畫。</p>';
   h += '<dl><div><dt>參與人數</dt><dd>約 2 萬</dd></div><div><dt>資料貢獻者</dt><dd>6,300+</dd></div><div><dt>累積紀錄</dt><dd>約 20 萬筆</dd></div></dl>';
   h += '<p><b>這些資料做了什麼</b></p><ul class="plain">';
-  h += '<li>找出全台的路殺熱點,讓公路單位知道哪裡該設警示牌、防護網和動物通道。</li>';
-  h += '<li>2013 年狂犬病疫情時,累積的鼬獾紀錄和檢體,幫助防疫單位掌握疫情分布。</li>';
-  h += '<li>揭露滅鼠藥會毒害貓頭鷹等動物,促使農政單位停辦全國性的滅鼠週。</li>';
+  h += '<li>找出全台的路殺熱點，讓公路單位知道哪裡該設警示牌、防護網和動物通道。</li>';
+  h += '<li>2013 年狂犬病疫情時，累積的鼬獾紀錄和檢體，幫助防疫單位掌握疫情分布。</li>';
+  h += '<li>揭露滅鼠藥會毒害貓頭鷹等動物，促使農政單位停辦全國性的滅鼠週。</li>';
   h += '<li>成為評估野生動物生存威脅、編寫紅皮書名錄的參考資料。</li></ul>';
-  h += '<p style="margin-top:12px"><b>怎麼參與</b>:每個人都可以參與。依照上面的步驟拍照、記下地點和時間,再上傳到網站或臉書社團就可以了,不需要任何專業背景。</p>';
+  h += '<p style="margin-top:12px"><b>怎麼參與</b>：每個人都可以參與。依照上面的步驟拍照、記下地點和時間，再上傳到網站或臉書社團就可以了，不需要任何專業背景。</p>';
   h += '<p style="margin-top:10px"><a href="https://roadkill.tw/" target="_blank" rel="noopener">前往臺灣動物路死觀察網</a></p></div>';
-  h += '<h2>你可以做的事</h2><ul class="plain"><li>夜間、山區、下雨天,開車燈、放慢速度。</li><li>看到黃色菱形的「當心動物」標誌,代表這一段常有動物出沒。</li><li>遇到動物不要急轉彎,平穩減速,讓牠先過。</li><li>不要從車上丟食物或垃圾,它們會把動物引到路邊。</li><li>支持動物通道、防護網這類讓動物安全過馬路的道路設計。</li></ul>';
-  h += '<button class="btn" id="btnToPost" type="button" style="margin-top:28px">繼續:後測</button>';
-  h += '<p class="src">資料參考:臺灣動物路死觀察網年報、農業部林業及自然保育署石虎保育相關資料、墾丁國家公園管理處護蟹資料,以及公視、商業周刊、鏡週刊、研之有物等報導。距離與數量為概略值,遊戲中的速度和距離經過簡化。照片目前為示意圖。</p>';
+  h += '<h2>你可以做的事</h2><ul class="plain"><li>夜間、山區、下雨天，開車燈、放慢速度。</li><li>看到黃色菱形的「當心動物」標誌，代表這一段常有動物出沒。</li><li>遇到動物不要急轉彎，平穩減速，讓牠先過。</li><li>不要從車上丟食物或垃圾，它們會把動物引到路邊。</li><li>支持動物通道、防護網這類讓動物安全過馬路的道路設計。</li></ul>';
+  h += '<button class="btn" id="btnToPost" type="button" style="margin-top:28px">繼續：後測</button>';
+  h += '<p class="src">資料參考：臺灣動物路死觀察網年報、農業部林業及自然保育署石虎保育相關資料、墾丁國家公園管理處護蟹資料，以及公視、商業周刊、鏡週刊、研之有物等報導。距離與數量為概略值，遊戲中的速度和距離經過簡化。照片目前為示意圖。</p>';
   $('lessonBody').innerHTML = h;
   const chain = $('chain');
-  [['toad', false, '一隻蟾蜍被車撞死,屍體留在路中央'], ['owl_a', false, '領角鴞發現了牠,低飛下來想吃'], ['owl_a', true, '下一台車經過,領角鴞也被撞死']].forEach(([spr, ghost, text], i) => {
+  [['toad', false, '一隻蟾蜍被車撞死，屍體留在路中央'], ['owl_a', false, '領角鴞發現了牠，低飛下來想吃'], ['owl_a', true, '下一台車經過，領角鴞也被撞死']].forEach(([spr, ghost, text], i) => {
     const f = document.createElement('figure'); if (i) f.dataset.arrow = '';
     const box = document.createElement('div'); box.className = 'chain-pic' + (i === 0 ? ' dead' : '');
     box.appendChild(spriteCanvas(spr, spr === 'toad' ? 2.4 : 1.8, ghost));
@@ -1293,20 +1293,20 @@ function showLesson(){
    ════════════════════════════════════════════════════════ */
 function showResult(){
   const a = RUN.pre, b = RUN.post, d = b.mc - a.mc;
-  $('resLead').textContent = d > 0 ? '後測比前測多答對 ' + d + ' 題。' : d === 0 ? '前後測答對的題數一樣。' : '後測比前測少答對 ' + (-d) + ' 題,可以看看下面的檢討。';
+  $('resLead').textContent = d > 0 ? '後測比前測多答對 ' + d + ' 題。' : d === 0 ? '前後測答對的題數一樣。' : '後測比前測少答對 ' + (-d) + ' 題，可以看看下面的檢討。';
   $('resCompare').innerHTML =
-    '<div><dt>選擇題答對(前測)</dt><dd>' + a.mc + '<small> / ' + a.mcN + '</small></dd></div>' +
-    '<div><dt>選擇題答對(後測)</dt><dd>' + b.mc + '<small> / ' + b.mcN + '</small></dd></div>' +
-    '<div><dt>量表平均(前測)</dt><dd>' + a.likert.toFixed(2) + '<small> / 4</small></dd></div>' +
-    '<div><dt>量表平均(後測)</dt><dd>' + b.likert.toFixed(2) + '<small> / 4</small></dd></div>';
+    '<div><dt>選擇題答對（前測）</dt><dd>' + a.mc + '<small> / ' + a.mcN + '</small></dd></div>' +
+    '<div><dt>選擇題答對（後測）</dt><dd>' + b.mc + '<small> / ' + b.mcN + '</small></dd></div>' +
+    '<div><dt>量表平均（前測）</dt><dd>' + a.likert.toFixed(2) + '<small> / 4</small></dd></div>' +
+    '<div><dt>量表平均（後測）</dt><dd>' + b.likert.toFixed(2) + '<small> / 4</small></dd></div>';
   const box = $('resReview'); box.innerHTML = '';
   ITEMS.forEach((it, i) => {
     if (it.type !== 'mc') return;
     const v = it.post, my = b.answers[i], ok = my === v.a;
     const art = document.createElement('article');
     art.innerHTML = '<div class="g">' + GOALS[it.goal] + '</div><p><b>' + esc(v.q) + '</b></p>' +
-      '<p class="' + (ok ? 'ok' : 'no') + '">你的答案:' + esc(v.o[my]) + (ok ? '(答對)' : '') + '</p>' +
-      (ok ? '' : '<p>正確答案:' + esc(v.o[v.a]) + '</p>');
+      '<p class="' + (ok ? 'ok' : 'no') + '">你的答案：' + esc(v.o[my]) + (ok ? '（答對）' : '') + '</p>' +
+      (ok ? '' : '<p>正確答案：' + esc(v.o[v.a]) + '</p>');
     box.appendChild(art);
   });
   $('resGoals').innerHTML = goalTable([a], [b]);
@@ -1341,17 +1341,17 @@ $('btnAdRefresh').addEventListener('click', loadAdmin);
 $('adFilter').addEventListener('input', renderAdmin);
 async function loadAdmin(){
   const body = $('adBody');
-  if (!API_OK){ body.innerHTML = '<p class="empty">還沒有設定儲存網址。請先依照設定說明,把 Apps Script 網址貼進 index.html。</p>'; return; }
+  if (!API_OK){ body.innerHTML = '<p class="empty">還沒有設定儲存網址。請先依照設定說明，把 Apps Script 網址貼進 index.html。</p>'; return; }
   const key = $('adKey').value.trim();
   if (!key){ body.innerHTML = '<p class="empty">輸入後台密碼後按「讀取資料」。</p>'; return; }
   body.innerHTML = '<p class="empty">讀取中…</p>';
   try {
     const res = await fetch(API_URL + '?action=list&key=' + encodeURIComponent(key));
     const j = await res.json();
-    if (!j.ok){ body.innerHTML = '<p class="empty">' + (j.error === 'key' ? '密碼不正確。' : '讀取失敗,請按「重新整理」再試一次。') + '</p>'; return; }
+    if (!j.ok){ body.innerHTML = '<p class="empty">' + (j.error === 'key' ? '密碼不正確。' : '讀取失敗，請按「重新整理」再試一次。') + '</p>'; return; }
     AD = (j.runs || []).filter(r => r && r.id).map(r => Object.assign({ uid: r.uid || r.id }, r));
     renderAdmin();
-  } catch (e){ body.innerHTML = '<p class="empty">讀取失敗,請確認網路後按「重新整理」。</p>'; }
+  } catch (e){ body.innerHTML = '<p class="empty">讀取失敗，請確認網路後按「重新整理」。</p>'; }
 }
 const avg = a => a.length ? a.reduce((p, q) => p + q, 0) / a.length : null;
 const f1 = v => v == null ? '—' : (Math.round(v * 10) / 10).toString();
@@ -1368,8 +1368,8 @@ function latestDone(rows){
 }
 function renderAdmin(){
   const body = $('adBody'), all = filtered(), rows = all.filter(r => r.qv === QV), done = latestDone(rows), old = all.length - rows.length;
-  if (!rows.length){ body.innerHTML = '<p class="empty">還沒有人作答。把網址分享出去,大家完成後的紀錄會出現在這裡。</p>'; return; }
-  let h = old ? '<p class="note">另有 ' + old + ' 筆是舊版題目的作答,沒有列入統計。</p>' : '';
+  if (!rows.length){ body.innerHTML = '<p class="empty">還沒有人作答。把網址分享出去，大家完成後的紀錄會出現在這裡。</p>'; return; }
+  let h = old ? '<p class="note">另有 ' + old + ' 筆是舊版題目的作答，沒有列入統計。</p>' : '';
   const preMc = avg(done.map(r => r.pre.mc)), postMc = avg(done.map(r => r.post.mc));
   h += '<dl class="kpis">' +
     '<div><dt>開始作答</dt><dd>' + new Set(rows.map(r => r.uid + r.id)).size + '</dd></div>' +
@@ -1379,10 +1379,10 @@ function renderAdmin(){
     '<div><dt>平均路殺</dt><dd>' + f1(avg(done.map(r => r.game.kills))) + ' 隻</dd></div>' +
     '<div><dt>結算頁平均停留</dt><dd>' + f1(avg(done.map(r => (r.dwell || {}).summary || 0))) + ' 秒</dd></div>' +
     '<div><dt>解說頁平均停留</dt><dd>' + f1(avg(done.map(r => (r.dwell || {}).lesson || 0))) + ' 秒</dd></div></dl>';
-  h += '<h2>排名</h2><p class="note">撞死的動物越少越前面;同分時,後測進步越多越前面。</p>';
+  h += '<h2>排名</h2><p class="note">撞死的動物越少越前面；同分時，後測進步越多越前面。</p>';
   const rank = done.slice().sort((a, b) => a.game.kills - b.game.kills || b.improve - a.improve);
   if (rank.length){
-    h += '<div class="tablewrap"><table><thead><tr><th class="num">名次</th><th>暱稱</th><th>班級/場次</th><th class="num">路殺</th><th class="num">超速撞上</th><th class="num">最高時速</th><th class="num">開燈 %</th><th class="num">前測</th><th class="num">後測</th><th class="num">進步</th><th class="num">結算頁(秒)</th><th class="num">解說頁(秒)</th></tr></thead><tbody>';
+    h += '<div class="tablewrap"><table><thead><tr><th class="num">名次</th><th>暱稱</th><th>班級/場次</th><th class="num">路殺</th><th class="num">超速撞上</th><th class="num">最高時速</th><th class="num">開燈 %</th><th class="num">前測</th><th class="num">後測</th><th class="num">進步</th><th class="num">結算頁（秒）</th><th class="num">解說頁（秒）</th></tr></thead><tbody>';
     let place = 0, prevKey = null;
     rank.forEach((r, i) => { const key = r.game.kills + '|' + r.improve; if (key !== prevKey){ place = i + 1; prevKey = key; }
       const dw = r.dwell || {};
@@ -1390,14 +1390,14 @@ function renderAdmin(){
     h += '</tbody></table></div>';
   } else h += '<p class="empty">還沒有人完成全部流程。</p>';
   if (done.length){
-    h += '<h2>五大目的</h2><p class="note">量表分數越高越好,反向題已經轉換。</p>' + goalTable(done.map(r => r.pre), done.map(r => r.post));
+    h += '<h2>五大目的</h2><p class="note">量表分數越高越好，反向題已經轉換。</p>' + goalTable(done.map(r => r.pre), done.map(r => r.post));
     h += '<h2>各題結果</h2><div class="tablewrap"><table><thead><tr><th>題號</th><th>目的</th><th>題型</th><th>後測題目</th><th class="num">前測</th><th class="num">後測</th></tr></thead><tbody>';
     ITEMS.forEach((it, i) => {
       let a, b;
       if (it.type === 'mc'){ a = avg(done.map(r => r.pre.answers[i] === it.pre.a ? 1 : 0)) * 100; b = avg(done.map(r => r.post.answers[i] === it.post.a ? 1 : 0)) * 100;
-        h += '<tr><td>' + (i + 1) + '</td><td>' + GOALS[it.goal] + '</td><td>選擇(答對率)</td><td>' + esc(short(it.post.q)) + '</td><td class="num">' + Math.round(a) + '%</td><td class="num">' + Math.round(b) + '%</td></tr>'; }
+        h += '<tr><td>' + (i + 1) + '</td><td>' + GOALS[it.goal] + '</td><td>選擇（答對率）</td><td>' + esc(short(it.post.q)) + '</td><td class="num">' + Math.round(a) + '%</td><td class="num">' + Math.round(b) + '%</td></tr>'; }
       else { a = avg(done.map(r => lkVal(it, 'pre', r.pre.answers[i]))); b = avg(done.map(r => lkVal(it, 'post', r.post.answers[i])));
-        h += '<tr><td>' + (i + 1) + '</td><td>' + GOALS[it.goal] + '</td><td>量表(平均)' + (it.rev ? '・後測反向' : '') + '</td><td>' + esc(short(it.post)) + '</td><td class="num">' + f2(a) + '</td><td class="num">' + f2(b) + '</td></tr>'; }
+        h += '<tr><td>' + (i + 1) + '</td><td>' + GOALS[it.goal] + '</td><td>量表（平均）' + (it.rev ? '・後測反向' : '') + '</td><td>' + esc(short(it.post)) + '</td><td class="num">' + f2(a) + '</td><td class="num">' + f2(b) + '</td></tr>'; }
     });
     h += '</tbody></table></div>';
     h += '<h2>依背景比較</h2>';
@@ -1424,8 +1424,8 @@ function flatRow(r){
     '被撞物種': Object.entries(g.killsBySpecies || {}).map(([k, n]) => (SP[k] ? SP[k].name : k) + n).join('、'),
     '前測選擇題': r.pre ? r.pre.mc : '', '後測選擇題': r.post ? r.post.mc : '', '進步': r.improve == null ? '' : r.improve,
     '前測量表平均': r.pre ? r.pre.likert : '', '後測量表平均': r.post ? r.post.likert : '' });
-  ITEMS.forEach((it, i) => { o['前測Q' + (i + 1) + (it.rev && it.rev.pre ? '(反向)' : '')] = ans(it, r.pre, i); });
-  ITEMS.forEach((it, i) => { o['後測Q' + (i + 1) + (it.rev && it.rev.post ? '(反向)' : '')] = ans(it, r.post, i); });
+  ITEMS.forEach((it, i) => { o['前測Q' + (i + 1) + (it.rev && it.rev.pre ? '（反向）' : '')] = ans(it, r.pre, i); });
+  ITEMS.forEach((it, i) => { o['後測Q' + (i + 1) + (it.rev && it.rev.post ? '（反向）' : '')] = ans(it, r.post, i); });
   [['bg','背景'],['pre','前測'],['howto','說明'],['game','遊戲'],['summary','結算'],['lesson','解說'],['post','後測'],['result','成績']].forEach(([k, n]) => { o['停留_' + n] = dw[k] == null ? '' : dw[k]; });
   o['裝置'] = r.uid || '';
   return o;
