@@ -72,10 +72,12 @@ legend{font-weight:900;font-size:1.05rem;margin-bottom:8px;padding:0}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:22px}
 .bar i{display:block;height:100%;width:0;background:var(--sign);transition:width .2s}
 .qtext{font-size:1.2rem;font-weight:700;margin:0 0 18px}
-.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
+.likert{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:22px}
 .likert label{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0 10px;border-radius:12px;
   background:var(--night-2);border:2px solid var(--line);cursor:pointer;font-weight:900;font-size:1.2rem}
 .likert label:has(input:checked){border-color:var(--sign);background:#2a2614;color:var(--sign)}
+.likert label small{font-size:.75rem;font-weight:700;color:var(--muted)}
+.likert label:has(input:checked) small{color:var(--sign)}
 .likert input{position:absolute;opacity:0;width:1px;height:1px}
 .likert-ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:22px}
 
@@ -334,12 +336,12 @@ td.num,th.num{text-align:right}
    可以直接修改的內容:題目、背景調查、物種、照片
    ════════════════════════════════════════════════════════ */
 const GOALS = { a:'覺知', b:'知識', c:'態度', d:'技能', e:'參與' };
-const LIKERT = ['非常不同意','不同意','普通','同意','非常同意'];
+const LIKERT = ['非常不同意','不同意','同意','非常同意'];
 
 /* type:'mc' 選擇題:pre 前測版、post 後測版,a 是正確選項的索引(從 0 開始)。
    type:'likert' 量表題:pre、post 是前測與後測的題目文字。
    rev 標記反向題,例如 rev:{post:true} 表示後測那一題計分時用 6 減去原始分數。 */
-const QV = 2;   // 題目版本。改題目時加 1,後台只統計同一版本的作答
+const QV = 3;   // 題目版本。改題目時加 1,後台只統計同一版本的作答
 const ITEMS = [
   { goal:'a', type:'likert', pre:'我有察覺路殺常常發生。', post:'我意識到道路上經常有動物遭車輛輾斃。' },
   { goal:'a', type:'likert', pre:'在路上移動時,我有注意道路上的小動物。', post:'在道路上通行時,我會觀察周遭是否有小動物經過。' },
@@ -374,7 +376,7 @@ const ITEMS = [
   { goal:'e', type:'likert', pre:'看到路殺的屍體時,我願意把屍體移到路邊。', post:'在看到路殺屍體時,我願意把屍體移到路邊。' },
   { goal:'e', type:'likert', pre:'若不幸發生路殺,我願意在路死觀察網等平台通報。', post:'若不幸發生路殺,我願意在路死觀察網等平台通報。' },
 ];
-const lkVal = (it, phase, v) => v == null ? null : (it.rev && it.rev[phase] ? 6 - v : v);
+const lkVal = (it, phase, v) => v == null ? null : (it.rev && it.rev[phase] ? 5 - v : v);
 
 const BG = {
   age:{ el:'fsAge', name:'age', multi:false, opts:['12 歲以下','13–15 歲','16–18 歲','19–24 歲','25–44 歲','45–64 歲','65 歲以上'] },
@@ -749,11 +751,9 @@ function renderQ(){
     });
   } else {
     const g = document.createElement('div'); g.className = 'likert'; g.setAttribute('role', 'radiogroup');
-    for (let k = 1; k <= 5; k++){ const l = document.createElement('label'); l.title = LIKERT[k - 1];
-      l.innerHTML = '<input type="radio" name="qa" id="qa' + k + '" value="' + k + '" aria-label="' + k + ' 分,' + LIKERT[k - 1] + '">' + k; g.appendChild(l); }
+    for (let k = 1; k <= 4; k++){ const l = document.createElement('label'); l.title = LIKERT[k - 1];
+      l.innerHTML = '<input type="radio" name="qa" id="qa' + k + '" value="' + k + '" aria-label="' + k + ' 分,' + LIKERT[k - 1] + '"><small>' + LIKERT[k - 1] + '</small>' + k; g.appendChild(l); }
     box.appendChild(g);
-    const ends = document.createElement('div'); ends.className = 'likert-ends'; ends.innerHTML = '<span>1 非常不同意</span><span>5 非常同意</span>';
-    box.appendChild(ends);
   }
   const prev = Q.ans[Q.i];
   if (prev != null){ const inp = box.querySelector('input[value="' + prev + '"]'); if (inp) inp.checked = true; }
@@ -1297,8 +1297,8 @@ function showResult(){
   $('resCompare').innerHTML =
     '<div><dt>選擇題答對(前測)</dt><dd>' + a.mc + '<small> / ' + a.mcN + '</small></dd></div>' +
     '<div><dt>選擇題答對(後測)</dt><dd>' + b.mc + '<small> / ' + b.mcN + '</small></dd></div>' +
-    '<div><dt>量表平均(前測)</dt><dd>' + a.likert.toFixed(2) + '<small> / 5</small></dd></div>' +
-    '<div><dt>量表平均(後測)</dt><dd>' + b.likert.toFixed(2) + '<small> / 5</small></dd></div>';
+    '<div><dt>量表平均(前測)</dt><dd>' + a.likert.toFixed(2) + '<small> / 4</small></dd></div>' +
+    '<div><dt>量表平均(後測)</dt><dd>' + b.likert.toFixed(2) + '<small> / 4</small></dd></div>';
   const box = $('resReview'); box.innerHTML = '';
   ITEMS.forEach((it, i) => {
     if (it.type !== 'mc') return;
