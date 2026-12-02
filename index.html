@@ -156,6 +156,10 @@ legend{font-weight:900;font-size:1.05rem;margin-bottom:8px;padding:0}
 .chain figcaption{font-size:.8rem;line-height:1.45;margin-top:6px;color:#d5d2c4}
 .chain figcaption::before{content:counter(c) ". ";color:var(--sign);font-weight:900}
 .club{background:var(--night-2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:6px}
+.sec{border-left:3px solid var(--sign);padding:2px 0 2px 14px;margin:18px 0}
+.sec h3{font-size:1rem;margin:0 0 6px}
+.sec p{margin:0}
+.sec ul.plain li:last-child{margin-bottom:0}
 .club dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
 .club dt{font-size:.75rem;color:var(--muted)}
 .club dd{margin:0;font-weight:900;font-size:1.2rem;font-variant-numeric:tabular-nums}
@@ -1252,9 +1256,20 @@ function showLesson(){
   h += '<li><b>近光、遠光切換</b>：在沒有車的時候使用遠光燈，可以先看到遠方動物的眼睛反光，並在經過時切回近光燈並減速通過。</li></ul>';
   h += '<p class="note">（遊戲中為降低複雜度，沒有設置遠光燈。）</p>';
   h += '<h2>今晚路上的動物</h2><p class="note">紅框是你撞到的。點開看牠是誰、為什麼在路上。</p><div class="dex" id="dex"></div>';
-  h += '<h2>路殺是什麼</h2><p>野生動物在道路上被車撞死，就叫路殺。道路把森林、溪流和海岸切開，動物要覓食、找伴侶、繁殖，就得過馬路。</p>';
-  h += '<p>夜晚特別危險：很多動物在夜間活動；蛇這類變溫動物會爬上還留著餘溫的柏油路；下雨的夜裡，蛙和蟾蜍會成群出來活動。研究人員估計，實際被撞死的動物遠比被記錄到的多。</p>';
-  h += '<p><b>哪一類動物最常被撞？</b>路殺社 2018 到 2020 年在固定路線做系統性調查，被撞死的動物有 59% 是兩棲類（蛙和蟾蜍），其次是爬蟲類 21%、鳥類 11%、哺乳類 8%。民眾隨手回報的紀錄則以爬蟲類最多，因為蛙類體型小、很快被輾碎，常常沒有人注意到。</p>';
+  h += '<h2>認識路殺</h2>';
+  h += '<div class="sec"><h3>路殺是什麼</h3><p>路殺通常是指動物在穿越人類道路時，被經過的車輛撞擊／輾壓致死的情況。</p></div>';
+  h += '<div class="sec"><h3>發生路殺的原因</h3><p>道路把森林、溪流、動物自身棲地切開，動物為了要覓食、繁殖或遷徙，就得過馬路。</p></div>';
+  h += '<div class="sec"><h3>路殺常見地點</h3><p>淺山、村落、溪河附近道路。</p></div>';
+  h += '<div class="sec"><h3>常見的路殺種類</h3><p>兩棲類、爬蟲類、鳥類、哺乳類。想知道最近哪些動物被路殺，可以到<a href="https://roadkill.tw/" target="_blank" rel="noopener">臺灣動物路死觀察網</a>看近 30 天的紀錄。</p></div>';
+  h += '<div class="sec"><h3>路殺的影響</h3><ul class="plain">';
+  h += '<li>動物死亡（如果沒有當場死亡，就是緩慢痛苦的死亡）</li>';
+  h += '<li>對瀕危物種的繁衍造成威脅</li>';
+  h += '<li>二次路殺</li>';
+  h += '<li>影響用路人、行車安全</li></ul></div>';
+  h += '<div class="sec"><h3>避免路殺的方法：降低車速</h3><ul class="plain">';
+  h += '<li>可增加駕駛反應時間</li>';
+  h += '<li>即使發生碰撞，在較低速度下也能顯著降低動物致死率</li>';
+  h += '<li>保護駕駛：在高速下閃避動物，對駕駛而言也很危險</li></ul></div>';
   h += '<h2>二次路殺：一隻引來下一隻</h2>';
   h += '<p>動物被撞死後，屍體如果留在路面上，會吸引其他動物靠近取食或查看，結果牠們也被車撞死。這就叫<b>二次路殺</b>。</p>';
   h += '<div class="chain" id="chain"></div>';
