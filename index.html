@@ -45,6 +45,8 @@ h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn:active:not(:disabled){transform:translateY(2px)}
 .btn-ghost{display:inline-block;border:2px solid var(--line);background:var(--night-2);border-radius:12px;padding:10px 16px;font-weight:700}
+.chip{display:inline-block;border:1.5px solid var(--sign);border-radius:999px;padding:0 10px;margin:0 3px;font-weight:700;font-size:.9em;line-height:1.6;text-decoration:none;vertical-align:1px}
+.chip:active{transform:translateY(1px)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row > .btn{flex:1 1 0}
 
@@ -156,10 +158,8 @@ legend{font-weight:900;font-size:1.05rem;margin-bottom:8px;padding:0}
 .chain figcaption{font-size:.8rem;line-height:1.45;margin-top:6px;color:#d5d2c4}
 .chain figcaption::before{content:counter(c) ". ";color:var(--sign);font-weight:900}
 .club{background:var(--night-2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:6px}
-.sec{border-left:3px solid var(--sign);padding:2px 0 2px 14px;margin:18px 0}
-.sec h3{font-size:1rem;margin:0 0 6px}
-.sec p{margin:0}
-.sec ul.plain li:last-child{margin-bottom:0}
+ul.sub{list-style:circle;padding-left:1.3em;margin:4px 0 0;color:var(--muted)}
+ul.sub li{margin-bottom:2px}
 .club dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
 .club dt{font-size:.75rem;color:var(--muted)}
 .club dd{margin:0;font-weight:900;font-size:1.2rem;font-variant-numeric:tabular-nums}
@@ -1257,33 +1257,35 @@ function showLesson(){
   h += '<p class="note">（遊戲中為降低複雜度，沒有設置遠光燈。）</p>';
   h += '<h2>今晚路上的動物</h2><p class="note">紅框是你撞到的。點開看牠是誰、為什麼在路上。</p><div class="dex" id="dex"></div>';
   h += '<h2>認識路殺</h2>';
-  h += '<div class="sec"><h3>路殺是什麼</h3><p>路殺通常是指動物在穿越人類道路時，被經過的車輛撞擊／輾壓致死的情況。</p></div>';
-  h += '<div class="sec"><h3>發生路殺的原因</h3><p>道路把森林、溪流、動物自身棲地切開，動物為了要覓食、繁殖或遷徙，就得過馬路。</p></div>';
-  h += '<div class="sec"><h3>路殺常見地點</h3><p>淺山、村落、溪河附近道路。</p></div>';
-  h += '<div class="sec"><h3>常見的路殺種類</h3><p>兩棲類、爬蟲類、鳥類、哺乳類。想知道最近哪些動物被路殺，可以到<a href="https://roadkill.tw/" target="_blank" rel="noopener">臺灣動物路死觀察網</a>看近 30 天的紀錄。</p></div>';
-  h += '<div class="sec"><h3>路殺的影響</h3><ul class="plain">';
+  h += '<ul class="plain">';
+  h += '<li><b>路殺是什麼</b>：路殺通常是指動物在穿越人類道路時，被經過的車輛撞擊／輾壓致死的情況。</li>';
+  h += '<li><b>發生路殺的原因</b>：道路把森林、溪流、動物自身棲地切開，動物為了要覓食、繁殖或遷徙，就得過馬路。</li>';
+  h += '<li><b>路殺常見地點</b>：淺山、村落、溪河附近道路。</li>';
+  h += '<li><b>常見的路殺種類</b>：兩棲類、爬蟲類、鳥類、哺乳類。想知道最近哪些動物被路殺，可以到<a href="https://roadkill.tw/" target="_blank" rel="noopener">臺灣動物路死觀察網</a>看近 30 天的紀錄。</li>';
+  h += '<li><b>路殺的影響</b>：<ul class="sub">';
   h += '<li>動物死亡（如果沒有當場死亡，就是緩慢痛苦的死亡）</li>';
   h += '<li>對瀕危物種的繁衍造成威脅</li>';
   h += '<li>二次路殺</li>';
-  h += '<li>影響用路人、行車安全</li></ul></div>';
-  h += '<div class="sec"><h3>避免路殺的方法：降低車速</h3><ul class="plain">';
+  h += '<li>影響用路人、行車安全</li></ul></li>';
+  h += '<li><b>避免路殺的方法：降低車速</b><ul class="sub">';
   h += '<li>可增加駕駛反應時間</li>';
   h += '<li>即使發生碰撞，在較低速度下也能顯著降低動物致死率</li>';
-  h += '<li>保護駕駛：在高速下閃避動物，對駕駛而言也很危險</li></ul></div>';
-  h += '<h2>二次路殺：一隻引來下一隻</h2>';
-  h += '<p>動物被撞死後，屍體如果留在路面上，會吸引其他動物靠近取食或查看，結果牠們也被車撞死。這就叫<b>二次路殺</b>。</p>';
+  h += '<li>保護駕駛：在高速下閃避動物，對駕駛而言也很危險</li></ul></li></ul>';
+  h += '<h2>二次路殺</h2>';
+  h += '<ul class="plain"><li><b>二次路殺是什麼</b>：二次路殺是指動物被路殺後，其屍體吸引其他動物靠近取食，結果取食的動物也被車撞死。</li></ul>';
   h += '<div class="chain" id="chain"></div>';
-  h += '<p><b>誰容易被二次路殺</b>：吃腐肉或吃小動物的動物最危險，例如烏鴉、黑鳶等鳥類，以及鼬獾、貓狗。夜行性的貓頭鷹也會被路面上的死蛙、死老鼠吸引，低飛下來時撞上車子。</p>';
-  h += '<p><b>為什麼要在意</b>：一隻常見的蟾蜍被撞死，可能讓一隻保育類的領角鴞跟著送命。路殺不只是一隻動物的死亡，還可能一連串地發生在同一個地點。</p>';
-  h += '<p><b>怎麼預防</b>：在確定安全的前提下，把路面上的屍體移到道路外，就能切斷這條連鎖。移動前記得先拍照記錄，殘缺不全的屍體，包括二次路殺的屍體，一樣值得上傳到路殺社。</p>';
+  h += '<ul class="plain">';
+  h += '<li><b>容易被二次路殺的動物</b>：吃腐肉或吃小動物的動物。</li>';
+  h += '<li><b>避免二次路殺的方法</b>：將路殺的遺體移動到路旁安全處。</li></ul>';
   if (g.kills) h += '<p class="note">你這趟留下了 ' + g.kills + ' 隻動物的屍體在路上。真實的山路上，每一隻都可能引來下一隻。</p>';
   h += '<h2>遇到路殺的動物，可以怎麼做</h2>';
   h += '<ol class="plain">';
-  h += '<li><b>先確定自己安全</b>：把車停到路肩，注意來車。車多、車速快的路段不要下車。</li>';
-  h += '<li><b>拍照記錄</b>：拍下動物全身，記下發現的地點和日期時間。手機照片通常會自動帶有定位和時間。屍體殘缺不全也一樣有記錄價值。</li>';
-  h += '<li><b>移到道路外</b>：戴手套，或用塑膠袋套住手、用樹枝或夾子，把屍體移到路邊草叢等車輛不會經過的地方。不要徒手碰觸，有些屍體可能帶有病原，毒蛇死後也可能反射性咬人。</li>';
-  h += '<li><b>洗手</b>：處理完用肥皂洗手。</li>';
-  h += '<li><b>上傳通報</b>：把照片和資訊上傳到臺灣動物路死觀察網，或臉書社團「路殺社」。</li></ol>';
+  h += '<li><b>確認自己安全</b></li>';
+  h += '<li><b>確認動物是否還有生命跡象</b>：如果有的話，盡速聯絡救援單位。</li>';
+  h += '<li><b>拍照記錄</b>：拍下動物全身，記下發現的地點和日期時間。</li>';
+  h += '<li><b>移動</b>：記得做好防護與借用工具，戴上手套或使用紙箱、布巾、畚箕等工具搬移，避免徒手直接接觸體液、血液或寄生蟲。</li>';
+  h += '<li><b>洗手消毒</b></li>';
+  h += '<li><b>上傳通報</b>：把照片和資訊上傳到<a href="https://roadkill.tw/" target="_blank" rel="noopener">臺灣動物路死觀察網</a>，或臉書社團<a class="chip" href="https://www.facebook.com/share/g/19wgBNDUnt/" target="_blank" rel="noopener">路殺社 ↗</a></li></ol>';
   h += '<h2>認識路殺社</h2><div class="club">';
   h += '<p><b>臺灣動物路死觀察網</b>，大家都叫它「路殺社」。2011 年由特有生物研究保育中心的研究員林德恩發起，一開始只是在臉書上分享路上死掉的蛇，後來變成全台民眾一起參與的公民科學計畫。</p>';
   h += '<dl><div><dt>參與人數</dt><dd>約 2 萬</dd></div><div><dt>資料貢獻者</dt><dd>6,300+</dd></div><div><dt>累積紀錄</dt><dd>約 20 萬筆</dd></div></dl>';
@@ -1294,9 +1296,8 @@ function showLesson(){
   h += '<li>成為評估野生動物生存威脅、編寫紅皮書名錄的參考資料。</li></ul>';
   h += '<p style="margin-top:12px"><b>怎麼參與</b>：每個人都可以參與。依照上面的步驟拍照、記下地點和時間，再上傳到網站或臉書社團就可以了，不需要任何專業背景。</p>';
   h += '<p style="margin-top:10px"><a href="https://roadkill.tw/" target="_blank" rel="noopener">前往臺灣動物路死觀察網</a></p></div>';
-  h += '<h2>你可以做的事</h2><ul class="plain"><li>夜間、山區、下雨天，開車燈、放慢速度。</li><li>看到黃色菱形的「當心動物」標誌，代表這一段常有動物出沒。</li><li>遇到動物不要急轉彎，平穩減速，讓牠先過。</li><li>不要從車上丟食物或垃圾，它們會把動物引到路邊。</li><li>支持動物通道、防護網這類讓動物安全過馬路的道路設計。</li></ul>';
   h += '<button class="btn" id="btnToPost" type="button" style="margin-top:28px">繼續：後測</button>';
-  h += '<p class="src">資料參考：臺灣動物路死觀察網年報、農業部林業及自然保育署石虎保育相關資料、墾丁國家公園管理處護蟹資料，以及公視、商業周刊、鏡週刊、研之有物等報導。距離與數量為概略值，遊戲中的速度和距離經過簡化。照片目前為示意圖。</p>';
+  h += '<p class="src">資料參考：臺灣動物路死觀察網年報、農業部林業及自然保育署石虎保育相關資料、墾丁國家公園管理處護蟹資料，以及公視、商業周刊、鏡週刊、研之有物等報導。距離與數量為概略值，遊戲中的速度和距離經過簡化。</p>';
   $('lessonBody').innerHTML = h;
   const chain = $('chain');
   [['toad', false, '一隻蟾蜍被車撞死，屍體留在路中央'], ['owl_a', false, '領角鴞發現了牠，低飛下來想吃'], ['owl_a', true, '下一台車經過，領角鴞也被撞死']].forEach(([spr, ghost, text], i) => {
