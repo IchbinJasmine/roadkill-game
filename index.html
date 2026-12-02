@@ -134,9 +134,12 @@ legend{font-weight:900;font-size:1.05rem;margin-bottom:8px;padding:0}
 .stop .beam{position:absolute;left:0;top:0;bottom:0;width:calc(30 / 70 * 100%);background:rgba(246,194,28,.18);border-right:2px dashed var(--sign)}
 .stop .beam span{position:absolute;right:6px;top:2px;font-size:.74rem;font-weight:700;white-space:nowrap;color:var(--sign)}
 .stop .r{position:relative;margin-bottom:8px}
-.stop .b{height:26px;border-radius:0 5px 5px 0;display:flex;align-items:center;min-width:0;
-  background:linear-gradient(90deg,var(--paint) 0 var(--cut,100%),var(--danger) var(--cut,100%) 100%)}
-.stop .b span{color:var(--sign-ink);font-size:.78rem;font-weight:700;padding-left:8px;white-space:nowrap}
+.stop .lbl{font-size:.78rem;font-weight:700;margin-bottom:3px;padding-left:6px;white-space:nowrap;position:relative}
+.stop .b{height:18px;border-radius:0 5px 5px 0;min-width:0;
+  background:linear-gradient(90deg,#8fb3ff 0 min(var(--rp),var(--cut)),var(--paint) min(var(--rp),var(--cut)) var(--cut,100%),var(--danger) var(--cut,100%) 100%)}
+.stop-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--muted);margin-top:12px}
+.stop-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.stop-key .k-r{background:#8fb3ff}.stop-key .k-b{background:var(--paint)}.stop-key .k-x{background:var(--danger)}
 .stop .you .b{outline:2px solid var(--sign);outline-offset:2px}
 .dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .dex details{background:var(--night-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
@@ -1240,15 +1243,21 @@ $('btnPeek').addEventListener('click', () => {
 /* ════════════════════════════════════════════════════════
    解說
    ════════════════════════════════════════════════════════ */
-const stopDist = kmh => { const v = kmh / 3.6; return v + v * v / (2 * .7 * 9.81); };
+/* 煞停距離 = 反應距離（反應時間 1 秒）+ 煞車距離（乾燥路面，摩擦係數 0.7） */
+const reactDist = kmh => kmh / 3.6;
+const brakeDist = kmh => { const v = kmh / 3.6; return v * v / (2 * .7 * 9.81); };
+const stopDist = kmh => reactDist(kmh) + brakeDist(kmh);
 function stopRow(kmh, you){
-  const d = stopDist(kmh), w = Math.min(100, d / 70 * 100), cut = d > 30 ? 30 / d * 100 : 100;
-  return '<div class="r' + (you ? ' you' : '') + '"><div class="b" style="width:' + w.toFixed(1) + '%;--cut:' + cut.toFixed(1) + '%"><span>' + (you ? '你最快 ' : '') + '時速 ' + kmh + '|約 ' + Math.round(d) + ' 公尺</span></div></div>';
+  const r = reactDist(kmh), b = brakeDist(kmh), d = r + b;
+  const w = Math.min(100, d / 70 * 100), rp = d ? r / d * 100 : 0, cut = d > 30 ? 30 / d * 100 : 100;
+  return '<div class="r' + (you ? ' you' : '') + '"><div class="lbl">' + (you ? '你最快 ' : '') + '時速 ' + kmh + '：反應 ' + Math.round(r) + ' ＋ 煞車 ' + Math.round(b) + ' ＝ 約 ' + Math.round(d) + ' 公尺</div>' +
+    '<div class="b" style="width:' + w.toFixed(1) + '%;--rp:' + rp.toFixed(1) + '%;--cut:' + cut.toFixed(1) + '%"></div></div>';
 }
 function showLesson(){
   const g = RUN.game, met = new Set(Object.keys(g.killsBySpecies));
   let h = '<div class="step">解說</div><h1>為什麼會撞上</h1>';
-  h += '<h2>看得到，停得下來嗎</h2><p>機車近光燈大約只能照亮前方 30 公尺。從看見動物、按下煞車，到車子完全停住，需要一段距離。車速變兩倍，煞車距離大約變成四倍。</p>';
+  h += '<h2>看得到，停得下來嗎</h2><p>機車近光燈大約只能照亮前方 30 公尺。從看見動物到車子完全停住，需要的<b>煞停距離</b>＝<b>反應距離</b>（看見動物到按下煞車之間，車子繼續往前的距離）＋<b>煞車距離</b>（按下煞車到車子停住）。車速變兩倍，反應距離變兩倍，煞車距離大約變成四倍。</p>';
+  h += '<div class="stop-key"><span><i class="k-r"></i>反應距離</span><span><i class="k-b"></i>煞車距離</span><span><i class="k-x"></i>超出車燈範圍</span></div>';
   h += '<div class="stop"><div class="beam"><span>近光燈約 30 公尺</span></div>' + stopRow(40) + stopRow(60) + stopRow(80) + ([40,60,80].includes(g.maxKmh) ? '' : stopRow(g.maxKmh, true)) + '</div>';
   h += '<p class="note">紅色部分超出車燈照得到的範圍：看見牠的時候，已經停不下來了。以反應時間 1 秒、乾燥路面估算。</p>';
   h += '<p><b>建議作法</b></p><ul class="plain">';
