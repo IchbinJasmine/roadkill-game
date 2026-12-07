@@ -214,7 +214,7 @@ td.num,th.num{text-align:right}
     </form>
     <p class="save" id="saveNote">正在連線，作答紀錄稍後會開始儲存。</p>
     <p class="note">我們只記錄你填的暱稱、作答與遊戲紀錄，不會收集真實姓名。</p>
-    <p style="margin-top:28px"><button class="btn-ghost" id="btnSkip" type="button">直接玩遊戲（不記錄）</button></p>
+    <p style="margin-top:28px"><button class="btn-ghost" id="btnSkip" type="button">直接玩遊戲</button></p>
     <p style="margin-top:16px"><a href="#admin" class="note" id="adminLink">老師後台</a></p>
   </div>
 </section>
@@ -1236,8 +1236,11 @@ function showSummary(){
   show('s-summary', 'summary');
 }
 $('btnToLesson').addEventListener('click', () => { persist(); showLesson(); });
+/* 直接玩遊戲：跳過背景調查與前後測，只記錄遊戲（暱稱沒填就記為「未填」） */
 $('btnSkip').addEventListener('click', () => {
-  RUN = { preview:true, game:null, dwellMs:{} };
+  RUN = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), startedAt: Date.now(),
+    nick: inNick.value.trim().slice(0, 20) || '未填', group: $('inGroup').value.trim().slice(0, 20),
+    qv: QV, mode:'game', bg:null, pre:null, game:null, post:null, done:false, dwellMs:{} };
   show('s-howto', 'howto');
 });
 $('btnPeek').addEventListener('click', () => {
@@ -1310,7 +1313,7 @@ function showLesson(){
   h += '<li>成為評估野生動物生存威脅、編寫紅皮書名錄的參考資料。</li></ul>';
   h += '<p style="margin-top:12px"><b>怎麼參與</b>：每個人都可以參與。依照上面的步驟拍照、記下地點和時間，再上傳到網站或臉書社團就可以了，不需要任何專業背景。</p>';
   h += '<p style="margin-top:10px"><a href="https://roadkill.tw/" target="_blank" rel="noopener">前往臺灣動物路死觀察網</a></p></div>';
-  h += '<button class="btn" id="btnToPost" type="button" style="margin-top:28px">繼續：後測</button>';
+  h += '<button class="btn" id="btnToPost" type="button" style="margin-top:28px">' + (RUN.preview || RUN.mode === 'game' ? '回到主頁' : '繼續：後測') + '</button>';
   h += '<p class="src">資料參考：臺灣動物路死觀察網年報、農業部林業及自然保育署石虎保育相關資料、墾丁國家公園管理處護蟹資料，以及公視、商業周刊、鏡週刊、研之有物等報導。距離與數量為概略值，遊戲中的速度和距離經過簡化。</p>';
   $('lessonBody').innerHTML = h;
   const chain = $('chain');
@@ -1341,7 +1344,7 @@ function showLesson(){
   });
   SP_KEYS.filter(k => !grouped.has(k)).forEach(k => dexCard(k, dex));
   $('btnToPost').addEventListener('click', () => {
-    if (RUN.preview){ RUN = null; show('s-start'); return; }
+    if (RUN.preview || RUN.mode === 'game'){ persist(); RUN = null; show('s-start'); return; }
     persist(); startQuiz('post');
   });
   show('s-lesson', 'lesson');
@@ -1477,7 +1480,7 @@ function renderAdmin(){
 function flatRow(r){
   const g = r.game || {}, dw = r.dwell || {}, bg = r.bg || {}, o = {};
   const ans = (it, p, i) => !p || !p.answers || p.answers[i] == null ? '' : it.type === 'mc' ? 'ABCD'[p.answers[i]] : p.answers[i];
-  Object.assign(o, { '暱稱': r.nick, '班級場次': r.group, '開始時間': new Date(r.startedAt).toLocaleString('zh-TW', { hour12:false }), '完成': r.done ? '是' : '否', '題目版本': r.qv,
+  Object.assign(o, { '暱稱': r.nick, '班級場次': r.group, '開始時間': new Date(r.startedAt).toLocaleString('zh-TW', { hour12:false }), '完成': r.done ? '是' : '否', '模式': r.mode === 'game' ? '直接遊玩' : '完整', '題目版本': r.qv,
     '年齡': bg.age || '', '駕照': (bg.license || []).join('、'), '生物背景': (bg.bio || []).join('、'),
     '路殺': g.kills, '超速撞上': g.speedKills, '讓過': g.passed, '最高時速': g.maxKmh, '開燈%': g.litPct, '騎乘秒數': g.timeSec,
     '被撞物種': Object.entries(g.killsBySpecies || {}).map(([k, n]) => (SP[k] ? SP[k].name : k) + n).join('、'),
