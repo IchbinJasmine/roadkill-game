@@ -214,7 +214,8 @@ td.num,th.num{text-align:right}
     </form>
     <p class="save" id="saveNote">正在連線，作答紀錄稍後會開始儲存。</p>
     <p class="note">我們只記錄你填的暱稱、作答與遊戲紀錄，不會收集真實姓名。</p>
-    <p style="margin-top:28px"><a href="#admin" class="note" id="adminLink">老師後台</a></p>
+    <p style="margin-top:28px"><button class="btn-ghost" id="btnSkip" type="button">直接玩遊戲（不記錄）</button></p>
+    <p style="margin-top:16px"><a href="#admin" class="note" id="adminLink">老師後台</a></p>
   </div>
 </section>
 
@@ -1235,6 +1236,10 @@ function showSummary(){
   show('s-summary', 'summary');
 }
 $('btnToLesson').addEventListener('click', () => { persist(); showLesson(); });
+$('btnSkip').addEventListener('click', () => {
+  RUN = { preview:true, game:null, dwellMs:{} };
+  show('s-howto', 'howto');
+});
 $('btnPeek').addEventListener('click', () => {
   RUN = { preview:true, game:{ kills:0, killsBySpecies:{}, speedKills:0, passed:0, maxKmh:0, litPct:100, timeSec:0, killList:[] }, dwellMs:{} };
   showLesson();
